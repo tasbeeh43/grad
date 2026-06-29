@@ -1,0 +1,211 @@
+/* Patient registration — Create your account */
+.page-patient-register .patient-login-main {
+  align-items: flex-start;
+  padding-top: clamp(1rem, 3vw, 2rem);
+  padding-bottom: clamp(2rem, 5vw, 3rem);
+}
+
+.patient-register-card {
+  width: min(100%, 480px);
+  padding: clamp(2rem, 4.5vw, 2.5rem) clamp(1.75rem, 4vw, 2.25rem);
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+  box-shadow: var(--ds-shadow-md);
+  text-align: center;
+}
+
+.patient-register-card__title {
+  margin: 0 0 0.45rem;
+  font-size: clamp(1.5rem, 3.2vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--ds-landing-header-bg, #16334d);
+}
+
+.patient-register-card__subtitle {
+  margin: 0 0 1.65rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--ds-muted);
+}
+
+.patient-register-form {
+  text-align: left;
+}
+
+.patient-register-form .patient-login-field {
+  margin-bottom: 1rem;
+}
+
+/* Icon inputs */
+.patient-register-input-icon {
+  position: relative;
+}
+
+.patient-register-input-icon__glyph {
+  position: absolute;
+  left: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  color: var(--ds-muted);
+  pointer-events: none;
+}
+
+.patient-register-input-icon__glyph svg {
+  width: 100%;
+  height: 100%;
+}
+
+.patient-register-input-icon input {
+  padding-left: 2.65rem;
+}
+
+.patient-register-input-icon input[type="date"] {
+  color: var(--ds-heading);
+}
+
+.patient-register-input-icon input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0.55;
+  cursor: pointer;
+}
+
+/* DOB + Gender row */
+.patient-register-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 0.25rem;
+}
+
+.patient-register-field--dob {
+  margin-bottom: 0;
+}
+
+.patient-register-gender {
+  margin: 0;
+  padding: 0;
+  border: none;
+  min-width: 0;
+}
+
+.patient-register-gender legend {
+  padding: 0;
+  margin-bottom: 0.45rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ds-heading);
+}
+
+.patient-register-gender__options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.patient-register-gender__option {
+  cursor: pointer;
+}
+
+.patient-register-gender__option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.patient-register-gender__label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 3rem;
+  padding: 0.5rem 0.65rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ds-muted);
+  background: var(--ds-surface);
+  border: 1px solid #d1d9e0;
+  border-radius: var(--ds-radius-sm);
+  transition:
+    background-color var(--ds-duration) var(--ds-ease),
+    border-color var(--ds-duration) var(--ds-ease),
+    color var(--ds-duration) var(--ds-ease);
+}
+
+.patient-register-gender__label svg {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+.patient-register-gender__option input:checked + .patient-register-gender__label {
+  color: var(--ds-landing-header-bg);
+  background: #e3f2fa;
+  border-color: #9ec5e4;
+}
+
+.patient-register-gender__option input:focus-visible + .patient-register-gender__label {
+  outline: 2px solid var(--ds-landing-sky);
+  outline-offset: 2px;
+}
+
+/* Terms */
+.patient-register-terms {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin: 1.15rem 0 1.25rem;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--ds-muted);
+  text-align: left;
+  cursor: pointer;
+}
+
+.patient-register-terms input[type="checkbox"] {
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.15rem;
+  flex-shrink: 0;
+  accent-color: var(--ds-landing-header-bg);
+}
+
+.patient-register-terms a {
+  font-weight: 600;
+  color: var(--ds-landing-header-bg);
+  text-decoration: none;
+}
+
+.patient-register-terms a:hover {
+  text-decoration: underline;
+}
+
+.patient-register-submit {
+  color: var(--ds-landing-header-bg, #16334d);
+  font-weight: 600;
+}
+
+.patient-register-login {
+  margin-top: 1.35rem;
+}
+
+@media (max-width: 520px) {
+  .patient-register-row {
+    grid-template-columns: 1fr;
+  }
+
+  .patient-register-gender {
+    margin-top: 0.25rem;
+  }
+}

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home — DentScan</title>
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/patient-app.css">
+  <link rel="stylesheet" href="css/patient-dashboard.css">
+  <link rel="stylesheet" href="css/patient-nav.css">
+</head>
+<body class="patient-dashboard-page" data-patient-nav="home">
+  <main class="patient-dashboard">
+    <header class="patient-dashboard__topbar">
+      <a href="patient-dashboard.html" class="patient-dashboard__brand" aria-label="DentScan home">
+        <img
+          src="images/logo-forgot-password.png"
+          alt="DentScan"
+          width="52"
+          height="52"
+          decoding="async"
+        >
+      </a>
+
+      <a href="patient-profile.html" class="patient-dashboard__profile" aria-label="Your profile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M5 20c0-3.3 3.1-6 7-6s7 2.7 7 6"/>
+        </svg>
+      </a>
+    </header>
+
+    <section class="patient-dashboard__hero">
+      <h1 class="patient-dashboard__greeting">
+        Hello <span class="patient-dashboard__name" id="patientName">Tasbeeh</span>
+      </h1>
+      <p class="patient-dashboard__date" id="patientDate"></p>
+    </section>
+
+    <section class="dashboard-panels" aria-label="Appointments and checkup" id="dashboardPanels">
+      <div id="dashboardEmpty" class="dashboard-empty" style="display:none;">
+        <p class="dashboard-empty__text">You have no upcoming appointments.</p>
+        <a href="patient-book-step1.html" class="dashboard-empty__cta">Book Your First Appointment</a>
+      </div>
+
+      <article class="appointment-card" id="nextAppointmentCard" style="display:none;" aria-labelledby="next-appointment-title">
+        <div class="appointment-card__head">
+          <p id="next-appointment-title" class="appointment-card__label">Next Appointment</p>
+          <span class="appointment-card__status" id="appointmentStatus"></span>
+        </div>
+
+        <p class="appointment-card__datetime" id="appointmentDatetime"></p>
+
+        <div class="appointment-card__details">
+          <div class="appointment-card__detail">
+            <span class="appointment-card__detail-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M12 3c-1.5 2.2-4 3.4-4 6.8a4 4 0 0 0 8 0C16 6.4 13.5 5.2 12 3z"/>
+                <path d="M9.5 14.5h5M11 17h2"/>
+              </svg>
+            </span>
+            <span class="appointment-card__detail-text">
+              <span class="appointment-card__detail-label">Treatment</span>
+              <strong id="appointmentType"></strong>
+            </span>
+          </div>
+
+          <div class="appointment-card__detail">
+            <span class="appointment-card__detail-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M6 8h12v11H6z"/>
+                <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+                <path d="M12 12v3"/>
+              </svg>
+            </span>
+            <span class="appointment-card__detail-text">
+              <span class="appointment-card__detail-label">Doctor</span>
+              <strong id="appointmentDoctor"></strong>
+            </span>
+          </div>
+        </div>
+
+        <div class="appointment-card__actions">
+          <button type="button" class="appointment-card__btn appointment-card__btn--cancel" id="cancelAppointmentBtn">Cancel Appointment</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="quick-actions" aria-labelledby="quick-actions-title">
+      <h2 id="quick-actions-title" class="quick-actions__title">Quick Actions</h2>
+      <div class="quick-actions__grid">
+        <a href="patient-book-step1.html" class="quick-action-card">
+          <span class="quick-action-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+              <rect x="4" y="5" width="16" height="15" rx="2"/>
+              <path d="M8 3v4M16 3v4M12 11v4M10 13h4"/>
+            </svg>
+          </span>
+          <span class="quick-action-card__text">
+            <strong>Book Appointment</strong>
+            <small>Schedule your next visit</small>
+          </span>
+        </a>
+
+        <a href="patient-profile.html" class="quick-action-card">
+          <span class="quick-action-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+              <circle cx="12" cy="8" r="4"/>
+              <path d="M5 20c0-3.3 3.1-6 7-6s7 2.7 7 6"/>
+            </svg>
+          </span>
+          <span class="quick-action-card__text">
+            <strong>My Profile</strong>
+            <small>Update personal details</small>
+          </span>
+        </a>
+
+        <a href="patient-history.html" class="quick-action-card">
+          <span class="quick-action-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+              <path d="M12 8v5l3 2"/>
+              <circle cx="12" cy="12" r="9"/>
+            </svg>
+          </span>
+          <span class="quick-action-card__text">
+            <strong>My History</strong>
+            <small>View past treatments</small>
+          </span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <nav class="patient-bottom-nav" aria-label="Patient navigation">
+    <a href="patient-dashboard.html" class="patient-bottom-nav__item is-active" data-nav="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+        <path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z"/>
+      </svg>
+      <span>Home</span>
+    </a>
+    <a href="patient-book-step1.html" class="patient-bottom-nav__item" data-nav="book">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+        <rect x="4" y="5" width="16" height="15" rx="2"/>
+        <path d="M8 3v4M16 3v4"/>
+      </svg>
+      <span>Book</span>
+    </a>
+    <a href="patient-history.html" class="patient-bottom-nav__item" data-nav="history">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+        <path d="M12 8v5l3 2"/>
+        <circle cx="12" cy="12" r="9"/>
+      </svg>
+      <span>History</span>
+    </a>
+    <a href="patient-profile.html" class="patient-bottom-nav__item" data-nav="profile">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+        <circle cx="12" cy="8" r="4"/>
+        <path d="M5 20c0-3.3 3.1-6 7-6s7 2.7 7 6"/>
+      </svg>
+      <span>Profile</span>
+    </a>
+  </nav>
+
+  <script src="js/patient-api-client.js"></script>
+  <script src="js/patient-dashboard.js"></script>
+  <script src="js/patient-nav.js"></script>
+</body>
+</html>

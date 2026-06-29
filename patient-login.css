@@ -1,0 +1,383 @@
+@import url("./dentscan-theme.css");
+
+.page-patient-login {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--ds-font);
+  background: #f8f9fa;
+  color: var(--ds-heading);
+}
+
+/* Header */
+.patient-login-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(1.25rem, 3vw, 1.75rem) clamp(1.5rem, 5vw, 3rem);
+}
+
+.patient-login-header__brand {
+  font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+  font-weight: 700;
+  color: var(--ds-landing-header-bg, #16334d);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+
+.patient-login-header__brand:hover {
+  color: var(--ds-landing-navy, #1a365d);
+}
+
+.patient-login-header__support {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--ds-muted);
+  text-decoration: none;
+  transition: color var(--ds-duration) var(--ds-ease);
+}
+
+.patient-login-header__support:hover {
+  color: var(--ds-landing-header-bg);
+}
+
+/* Main */
+.patient-login-main {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem clamp(1rem, 4vw, 2rem) 2.5rem;
+}
+
+.patient-login-card {
+  width: min(100%, 440px);
+  padding: clamp(2rem, 4.5vw, 2.75rem) clamp(1.75rem, 4vw, 2.25rem);
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+  box-shadow: var(--ds-shadow-md);
+  text-align: center;
+}
+
+.patient-login-card__avatar {
+  display: grid;
+  place-items: center;
+  width: 4.25rem;
+  height: 4.25rem;
+  margin: 0 auto 1.25rem;
+  border-radius: 50%;
+  background: var(--ds-landing-header-bg, #16334d);
+  color: #fff;
+}
+
+.patient-login-card__avatar svg {
+  width: 2rem;
+  height: 2rem;
+}
+
+.patient-login-card__title {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.65rem, 3.5vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--ds-landing-header-bg, #16334d);
+}
+
+.patient-login-card__subtitle {
+  margin: 0 0 1.75rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--ds-muted);
+}
+
+/* Form */
+.patient-login-form {
+  text-align: left;
+}
+
+.patient-login-field {
+  display: grid;
+  gap: 0.45rem;
+  margin-bottom: 1.1rem;
+}
+
+.patient-login-field label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ds-heading);
+}
+
+.patient-login-field input {
+  width: 100%;
+  height: 3rem;
+  padding: 0 1rem;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  color: var(--ds-heading);
+  background: var(--ds-surface);
+  border: 1px solid #d1d9e0;
+  border-radius: var(--ds-radius-sm);
+  outline: none;
+  transition:
+    border-color var(--ds-duration) var(--ds-ease),
+    box-shadow var(--ds-duration) var(--ds-ease);
+}
+
+.patient-login-field input::placeholder {
+  color: #94a3b8;
+}
+
+.patient-login-field input:focus {
+  border-color: #9ec5e4;
+  box-shadow: 0 0 0 3px rgba(158, 197, 228, 0.35);
+}
+
+.patient-login-password {
+  position: relative;
+}
+
+.patient-login-password input {
+  padding-right: 3rem;
+}
+
+.patient-login-password__toggle {
+  position: absolute;
+  right: 0.65rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--ds-muted);
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.patient-login-password__toggle:hover {
+  color: var(--ds-landing-header-bg);
+}
+
+.patient-login-password__toggle:focus-visible {
+  outline: 2px solid var(--ds-landing-sky);
+  outline-offset: 2px;
+}
+
+.patient-login-password__icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.patient-login-password__toggle[aria-pressed="true"] .patient-login-password__icon--show {
+  display: none;
+}
+
+.patient-login-password__toggle[aria-pressed="true"] .patient-login-password__icon--hide {
+  display: block;
+}
+
+.patient-login-password__toggle[aria-pressed="false"] .patient-login-password__icon--hide {
+  display: none;
+}
+
+.patient-login-field__label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.patient-login-field__label-row label {
+  margin: 0;
+}
+
+.patient-login-forgot-link {
+  flex-shrink: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #5b9cb8;
+  text-decoration: none;
+  transition: color var(--ds-duration) var(--ds-ease);
+}
+
+.patient-login-forgot-link:hover {
+  color: var(--ds-landing-header-bg);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.patient-login-submit {
+  width: 100%;
+  min-height: 3rem;
+  margin: 0;
+  padding: 0.75rem 1.25rem;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  background: #9ec5e4;
+  border: none;
+  border-radius: var(--ds-radius-sm);
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(22, 51, 77, 0.12);
+  transition:
+    background-color var(--ds-duration) var(--ds-ease),
+    transform var(--ds-duration) var(--ds-ease),
+    box-shadow var(--ds-duration) var(--ds-ease);
+}
+
+.patient-login-submit:hover {
+  background: #8ab8dc;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(22, 51, 77, 0.18);
+}
+
+.patient-login-submit:focus-visible {
+  outline: 2px solid var(--ds-landing-header-bg);
+  outline-offset: 3px;
+}
+
+.patient-login-divider {
+  position: relative;
+  margin: 1.35rem 0 1.15rem;
+  text-align: center;
+}
+
+.patient-login-divider::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: var(--ds-border);
+}
+
+.patient-login-divider span {
+  position: relative;
+  padding: 0 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ds-muted);
+  background: var(--ds-surface);
+}
+
+.patient-login-google {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.65rem 1rem;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--ds-heading);
+  background: var(--ds-surface);
+  border: 1px solid #d1d9e0;
+  border-radius: var(--ds-radius-sm);
+  cursor: pointer;
+  transition:
+    background-color var(--ds-duration) var(--ds-ease),
+    border-color var(--ds-duration) var(--ds-ease),
+    box-shadow var(--ds-duration) var(--ds-ease);
+}
+
+.patient-login-google:hover {
+  background: #f8fafc;
+  border-color: #b8c5d0;
+  box-shadow: var(--ds-shadow-xs);
+}
+
+.patient-login-google:focus-visible {
+  outline: 2px solid var(--ds-landing-sky);
+  outline-offset: 3px;
+}
+
+.patient-login-google__icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+}
+
+.patient-login-signup {
+  margin: 1.5rem 0 0;
+  font-size: 0.9375rem;
+  color: var(--ds-muted);
+  text-align: center;
+}
+
+.patient-login-signup a {
+  font-weight: 600;
+  color: #5b9cb8;
+  text-decoration: none;
+}
+
+.patient-login-signup a:hover {
+  color: var(--ds-landing-header-bg);
+}
+
+/* Footer */
+.patient-login-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(1.25rem, 3vw, 1.75rem) clamp(1.5rem, 5vw, 3rem);
+  border-top: 1px solid var(--ds-border);
+  background: #f8f9fa;
+}
+
+.patient-login-footer__copy {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--ds-muted);
+}
+
+.patient-login-footer__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+}
+
+.patient-login-footer__nav a {
+  font-size: 0.8125rem;
+  color: var(--ds-muted);
+  text-decoration: none;
+  transition: color var(--ds-duration) var(--ds-ease);
+}
+
+.patient-login-footer__nav a:hover {
+  color: var(--ds-landing-header-bg);
+}
+
+@media (max-width: 640px) {
+  .patient-login-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .patient-login-footer__nav {
+    gap: 0.75rem 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .patient-login-submit,
+  .patient-login-google {
+    transition: none;
+  }
+
+  .patient-login-submit:hover {
+    transform: none;
+  }
+}

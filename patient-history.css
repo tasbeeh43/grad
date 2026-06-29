@@ -1,0 +1,282 @@
+@import url("./dentscan-theme.css");
+
+:root {
+  --vh-navy: var(--ds-landing-header-bg, #16334d);
+  --vh-muted: #64748b;
+  --vh-bg: #f3f5f7;
+  --vh-card: #ffffff;
+  --vh-radius-lg: 1.15rem;
+  --vh-radius-pill: 999px;
+  --vh-shadow: 0 8px 22px rgba(22, 51, 77, 0.08);
+  --vh-nav-height: var(--patient-nav-height, 4.25rem);
+}
+
+body.patient-history-page {
+  margin: 0;
+  font-family: var(--ds-font);
+  color: var(--vh-navy);
+  background: var(--vh-bg);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Shared subpage header (matches profile) */
+.patient-subpage-header {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr 2.5rem;
+  align-items: center;
+  gap: 0.5rem;
+  width: min(100%, var(--patient-dashboard-max, 42rem));
+  margin: 0 auto;
+  padding: var(--patient-shell-pad-y, 1rem) var(--patient-shell-pad-x, 1rem) 0.25rem;
+}
+
+.patient-subpage-header__back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--vh-navy);
+  text-decoration: none;
+  border-radius: 50%;
+  transition: background 0.2s ease;
+}
+
+.patient-subpage-header__back svg {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.patient-subpage-header__back:hover,
+.patient-subpage-header__back:focus-visible {
+  background: #e8eef3;
+  outline: none;
+}
+
+.patient-subpage-header__logo {
+  justify-self: center;
+  line-height: 0;
+}
+
+.patient-subpage-header__logo img {
+  display: block;
+  width: 2.85rem;
+  height: auto;
+}
+
+.patient-subpage-header__avatar {
+  justify-self: end;
+  width: 2.5rem;
+  height: 2.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #e3f2fa;
+  color: var(--vh-navy);
+  text-decoration: none;
+}
+
+.patient-subpage-header__avatar svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+/* Main */
+.visit-history {
+  width: min(100%, var(--patient-dashboard-max, 42rem));
+  margin: 0 auto;
+  padding: 0.35rem var(--patient-shell-pad-x, 1rem)
+    calc(var(--vh-nav-height) + 1.15rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 2.5vw, 1.35rem);
+}
+
+.visit-history__title {
+  margin: 0 0 0.35rem;
+  font-size: clamp(1.35rem, 4vw, 1.65rem);
+  font-weight: 700;
+  line-height: var(--patient-line-tight, 1.35);
+  letter-spacing: -0.02em;
+}
+
+.visit-history__subtitle {
+  margin: 0;
+  font-size: var(--patient-text-base, 0.9375rem);
+  line-height: var(--patient-line, 1.5);
+  color: var(--vh-muted);
+}
+
+.visit-history__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.visit-filter {
+  padding: 0.45rem 0.9rem;
+  font-family: inherit;
+  font-size: var(--patient-text-sm, 0.8125rem);
+  font-weight: 600;
+  color: var(--vh-muted);
+  background: #e8edf2;
+  border: none;
+  border-radius: var(--vh-radius-pill);
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.visit-filter:hover {
+  color: var(--vh-navy);
+}
+
+.visit-filter.is-active {
+  color: #fff;
+  background: var(--vh-navy);
+}
+
+.visit-filter:focus-visible {
+  outline: 2px solid var(--vh-navy);
+  outline-offset: 2px;
+}
+
+.visit-history__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.visit-card {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  gap: 0.75rem;
+  padding: 0.95rem 1rem;
+  background: var(--vh-card);
+  border-radius: var(--vh-radius-lg);
+  box-shadow: var(--vh-shadow);
+}
+
+.visit-card[hidden] {
+  display: none;
+}
+
+.visit-card__icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  display: grid;
+  place-items: center;
+  border-radius: 0.65rem;
+  flex-shrink: 0;
+}
+
+.visit-card__icon svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.visit-card__icon--calendar {
+  color: #3d7fa8;
+  background: #e3f2fa;
+}
+
+.visit-card__icon--done {
+  color: #0f766e;
+  background: #ccfbf1;
+}
+
+.visit-card__icon--treatment {
+  color: #3d7fa8;
+  background: #e8f4fc;
+}
+
+.visit-card__icon--cancelled {
+  color: #94a3b8;
+  background: #f1f5f9;
+}
+
+.visit-card__body {
+  min-width: 0;
+}
+
+.visit-card__datetime {
+  margin: 0 0 0.2rem;
+  font-size: var(--patient-text-sm, 0.8125rem);
+  font-weight: 600;
+  color: var(--vh-muted);
+}
+
+.visit-card__treatment {
+  margin: 0 0 0.35rem;
+  font-size: var(--patient-text-base, 0.9375rem);
+  font-weight: 700;
+  color: var(--vh-navy);
+  line-height: var(--patient-line-tight, 1.35);
+}
+
+.visit-card__doctor {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  font-size: var(--patient-text-sm, 0.8125rem);
+  font-weight: 500;
+  color: var(--vh-muted);
+}
+
+.visit-card__doctor svg {
+  width: 0.9rem;
+  height: 0.9rem;
+  flex-shrink: 0;
+}
+
+.visit-card__badge {
+  flex-shrink: 0;
+  padding: 0.28rem 0.55rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  border-radius: var(--vh-radius-pill);
+  white-space: nowrap;
+}
+
+.visit-card__badge--upcoming {
+  color: #2563eb;
+  background: #dbeafe;
+}
+
+.visit-card__badge--done {
+  color: #15803d;
+  background: #dcfce7;
+}
+
+.visit-card__badge--cancelled {
+  color: #dc2626;
+  background: #fee2e2;
+}
+
+.visit-history__empty {
+  margin: 0.5rem 0 0;
+  text-align: center;
+  font-size: var(--patient-text-base, 0.9375rem);
+  color: var(--vh-muted);
+}
+
+@media (max-width: 400px) {
+  .visit-card {
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto;
+  }
+
+  .visit-card__badge {
+    grid-column: 2;
+    justify-self: start;
+    margin-top: 0.15rem;
+  }
+}

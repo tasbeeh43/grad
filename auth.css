@@ -1,0 +1,217 @@
+@import url("./dentscan-theme.css");
+
+:root {
+  --bg: var(--ds-patient-canvas);
+  --card: var(--ds-surface);
+  --primary: var(--ds-accent);
+  --primary-dark: var(--ds-heading);
+  --label: #6b9eb8;
+  --input-border: #8eced4;
+  --text: var(--ds-body);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--ds-font);
+  background: var(--bg);
+  color: var(--text);
+}
+
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.auth-card {
+  width: min(92vw, 500px);
+  background: var(--card);
+  border-radius: var(--ds-radius-xl);
+  box-shadow: var(--ds-shadow-md);
+  padding: 1.8rem 2.05rem;
+}
+
+.auth-card-wide {
+  width: min(94vw, 740px);
+}
+
+.auth-logo {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 1rem;
+}
+
+.auth-logo img {
+  height: 72px;
+  width: auto;
+  display: block;
+  mix-blend-mode: multiply;
+}
+
+h1 {
+  margin: 0;
+  text-align: center;
+  font-size: clamp(1.7rem, 3vw, 2.1rem);
+}
+
+.subtitle {
+  margin: 0.5rem auto 1.4rem;
+  text-align: center;
+  color: var(--ds-accent-strong);
+  max-width: 330px;
+}
+
+.auth-form {
+  display: grid;
+  gap: 0.85rem;
+}
+
+label {
+  font-size: 1rem;
+  color: var(--label);
+  font-weight: 500;
+}
+
+input,
+select {
+  width: 100%;
+  height: 54px;
+  border: 1px solid var(--input-border);
+  border-radius: 14px;
+  padding: 0 1rem;
+  font-size: 1rem;
+  color: #5a7d8f;
+  outline: none;
+}
+
+input:focus,
+select:focus {
+  border-color: #44c9da;
+}
+
+input::placeholder {
+  color: #5f8191;
+}
+
+select {
+  background: #fff;
+  appearance: auto;
+}
+
+.auth-row {
+  margin-top: 0.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.remember {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #9bc4eb;
+}
+
+.remember input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  border-radius: 0;
+  accent-color: #7ebebe;
+}
+
+.muted-link {
+  color: #9bc4eb;
+  text-decoration: none;
+}
+
+.auth-btn {
+  margin-top: 0.75rem;
+  border: 0;
+  height: 54px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #0f3961;
+  background: var(--primary);
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(95, 210, 210, 0.28);
+  transition:
+    background 220ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 220ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.auth-btn:hover,
+.auth-btn:focus-visible {
+  background: #4fc3c3;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(95, 210, 210, 0.40);
+  outline: none;
+}
+
+.auth-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 10px rgba(95, 210, 210, 0.30);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-btn {
+    transition: none;
+  }
+  .auth-btn:hover,
+  .auth-btn:focus-visible {
+    transform: none;
+  }
+}
+
+.switch-text {
+  margin: 1.4rem 0 0;
+  text-align: center;
+  color: #153b63;
+  font-size: 1rem;
+}
+
+.switch-text a {
+  color: #63d1d1;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem 1rem;
+}
+
+.grid-2 > div {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.terms {
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 768px) {
+  .auth-card,
+  .auth-card-wide {
+    width: min(96vw, 560px);
+    padding: 1.5rem;
+    border-radius: 20px;
+  }
+
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+}

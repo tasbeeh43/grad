@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify Email — DentScan</title>
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/forgot-password.css">
+  <link rel="stylesheet" href="css/verify-email.css">
+</head>
+<body class="page-forgot-password page-verify-email">
+  <main class="forgot-password-main">
+    <section class="forgot-password-card verify-email-card" aria-labelledby="verify-email-title">
+      <a href="index.html" class="forgot-password-logo" aria-label="DentScan home">
+        <img
+          src="images/logo-forgot-password.png"
+          alt="DentScan"
+          width="140"
+          height="110"
+          decoding="async"
+        >
+      </a>
+
+      <h1 id="verify-email-title" class="forgot-password-card__title">Verify your email</h1>
+      <p class="forgot-password-card__lead verify-email-card__lead" id="verifyEmailLead">
+        We've sent a 6-digit code to your email. Enter it below to continue.
+      </p>
+
+      <form class="verify-email-form" id="verifyEmailForm" action="#" method="post" novalidate>
+        <div class="verify-email-otp" role="group" aria-label="6-digit verification code">
+          <input class="verify-email-otp__digit" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" autocomplete="one-time-code" aria-label="Digit 1" data-otp-index="0" required>
+          <input class="verify-email-otp__digit" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" aria-label="Digit 2" data-otp-index="1" required>
+          <input class="verify-email-otp__digit" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" aria-label="Digit 3" data-otp-index="2" required>
+          <input class="verify-email-otp__digit" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" aria-label="Digit 4" data-otp-index="3" required>
+          <input class="verify-email-otp__digit" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" aria-label="Digit 5" data-otp-index="4" required>
+          <input class="verify-email-otp__digit" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" aria-label="Digit 6" data-otp-index="5" required>
+        </div>
+
+        <button type="submit" class="forgot-password-submit verify-email-submit">Verify code</button>
+      </form>
+
+      <p class="verify-email-resend">
+        Didn't receive the code?
+        <button type="button" class="verify-email-resend__btn" id="verifyEmailResend">Resend</button>
+      </p>
+
+      <p class="forgot-password-back">
+        <a id="verifyEmailBack" href="login.html">
+          <span class="forgot-password-back__arrow" aria-hidden="true">←</span>
+          Back to login
+        </a>
+      </p>
+    </section>
+  </main>
+
+  <script src="js/verify-email.js"></script>
+</body>
+</html>

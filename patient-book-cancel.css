@@ -1,0 +1,273 @@
+@import url("./dentscan-theme.css");
+
+:root {
+  --bc-navy: var(--ds-landing-header-bg, #16334d);
+  --bc-muted: #64748b;
+  --bc-bg: #f3f5f7;
+  --bc-card: #ffffff;
+  --bc-danger: #e8a0a0;
+  --bc-danger-bg: #f8d4d4;
+  --bc-danger-text: #9b2c2c;
+  --bc-radius: 0.85rem;
+}
+
+body.booking-cancel-page {
+  margin: 0;
+  font-family: var(--ds-font);
+  color: var(--bc-navy);
+  background: var(--bc-bg);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+.booking-cancel {
+  width: min(100%, var(--patient-dashboard-max, 42rem));
+  margin: 0 auto;
+  padding: 1rem var(--patient-shell-pad-x, 1rem) 2rem;
+}
+
+.booking-cancel__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 1.25rem;
+  font-size: var(--patient-text-sm, 0.8125rem);
+  font-weight: 600;
+  color: var(--bc-navy);
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.booking-cancel__back svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.booking-cancel__back:hover {
+  opacity: 0.75;
+}
+
+.booking-cancel__back:focus-visible {
+  outline: 2px solid var(--bc-navy);
+  outline-offset: 3px;
+  border-radius: 0.25rem;
+}
+
+.booking-cancel__title {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.35rem, 4vw, 1.6rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--bc-navy);
+}
+
+.booking-cancel__lead {
+  margin: 0 0 1.25rem;
+  font-size: var(--patient-text-sm, 0.8125rem);
+  line-height: 1.55;
+  color: var(--bc-muted);
+}
+
+.booking-cancel__details {
+  display: flex;
+  gap: 0.75rem;
+  padding: 1rem;
+  margin-bottom: 1.25rem;
+  background: #eef2f6;
+  border-radius: var(--bc-radius);
+}
+
+.booking-cancel__details-icon {
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  display: grid;
+  place-items: center;
+  color: var(--bc-navy);
+  background: #fff;
+  border-radius: 0.55rem;
+}
+
+.booking-cancel__details-icon svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.booking-cancel__details-eyebrow {
+  margin: 0;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--bc-muted);
+}
+
+.booking-cancel__details-type {
+  margin: 0.25rem 0 0.15rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--bc-navy);
+}
+
+.booking-cancel__details-meta {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--bc-muted);
+}
+
+.booking-cancel__field {
+  display: grid;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.booking-cancel__field label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--bc-navy);
+}
+
+.booking-cancel__required {
+  color: #dc2626;
+}
+
+.booking-cancel__select-wrap {
+  position: relative;
+}
+
+.booking-cancel__select {
+  width: 100%;
+  min-height: 2.85rem;
+  padding: 0 2.25rem 0 0.9rem;
+  font-family: inherit;
+  font-size: var(--patient-text-sm, 0.8125rem);
+  color: var(--bc-navy);
+  appearance: none;
+  background: #fff;
+  border: 1px solid #d1d9e0;
+  border-radius: var(--bc-radius);
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.booking-cancel__select:focus {
+  outline: none;
+  border-color: #8fc7e0;
+}
+
+.booking-cancel__select-wrap svg {
+  position: absolute;
+  right: 0.85rem;
+  top: 50%;
+  width: 1rem;
+  height: 1rem;
+  pointer-events: none;
+  transform: translateY(-50%);
+  color: var(--bc-muted);
+}
+
+.booking-cancel__textarea {
+  width: 100%;
+  min-height: 5rem;
+  padding: 0.8rem 0.9rem;
+  font-family: inherit;
+  font-size: var(--patient-text-sm, 0.8125rem);
+  line-height: 1.5;
+  color: var(--bc-navy);
+  resize: vertical;
+  background: #fff;
+  border: 1px solid #d1d9e0;
+  border-radius: var(--bc-radius);
+  transition: border-color 0.2s ease;
+}
+
+.booking-cancel__textarea::placeholder {
+  color: #94a3b8;
+}
+
+.booking-cancel__textarea:focus {
+  outline: none;
+  border-color: #8fc7e0;
+}
+
+.booking-cancel__confirm {
+  width: 100%;
+  min-height: 2.85rem;
+  margin-top: 0.25rem;
+  padding: 0.7rem 1rem;
+  font-family: inherit;
+  font-size: var(--patient-text-base, 0.9375rem);
+  font-weight: 600;
+  color: #fff;
+  background: var(--bc-danger-bg);
+  border: none;
+  border-radius: var(--bc-radius);
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.booking-cancel__confirm:hover:not(:disabled) {
+  background: #f0bcbc;
+}
+
+.booking-cancel__confirm:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.booking-cancel__keep {
+  width: 100%;
+  min-height: 2.85rem;
+  margin-top: 0.65rem;
+  padding: 0.7rem 1rem;
+  font-family: inherit;
+  font-size: var(--patient-text-base, 0.9375rem);
+  font-weight: 600;
+  color: var(--bc-navy);
+  background: #fff;
+  border: 1.5px solid var(--bc-navy);
+  border-radius: var(--bc-radius);
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+  display: inline-block;
+  box-sizing: border-box;
+  transition: background 0.2s ease;
+}
+
+.booking-cancel__keep:hover {
+  background: #eef2f6;
+}
+
+.booking-cancel__footer {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-top: 1.35rem;
+  padding-top: 0.25rem;
+}
+
+.booking-cancel__footer svg {
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.1rem;
+  color: var(--bc-muted);
+}
+
+.booking-cancel__footer p {
+  margin: 0;
+  font-size: 0.7rem;
+  line-height: 1.5;
+  color: var(--bc-muted);
+}
+
+.booking-cancel__footer a {
+  color: var(--bc-navy);
+  font-weight: 600;
+  text-decoration: underline;
+}

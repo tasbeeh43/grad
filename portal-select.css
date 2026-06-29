@@ -1,0 +1,191 @@
+/* Portal selection — Welcome to DentScan */
+.page-portal-select {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--ds-pricing-bg, #f0f7ff);
+  font-family: var(--ds-font);
+  color: var(--ds-heading);
+}
+
+.portal-select {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(2rem, 5vw, 3.5rem) 1.25rem;
+}
+
+.portal-select__container {
+  width: min(100%, 920px);
+  margin-inline: auto;
+}
+
+.portal-select__head {
+  margin: 0 auto clamp(2rem, 5vw, 3rem);
+  max-width: 38rem;
+  text-align: center;
+}
+
+.portal-select__title {
+  margin: 0 0 1rem;
+  font-size: clamp(1.85rem, 4vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--ds-pricing-heading, #0a2540);
+}
+
+.portal-select__subtitle {
+  margin: 0;
+  font-size: clamp(0.95rem, 1.5vw, 1.0625rem);
+  line-height: 1.65;
+  color: var(--ds-pricing-subtitle, #4f566b);
+}
+
+.portal-select__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 2rem);
+  align-items: stretch;
+}
+
+.portal-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: clamp(2rem, 4vw, 2.75rem) clamp(1.5rem, 3vw, 2rem);
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-pricing-card-border, #c5dff0);
+  border-radius: var(--ds-radius-lg, 18px);
+  box-shadow: var(--ds-pricing-shadow, 0 8px 28px rgba(10, 37, 64, 0.08));
+  transition:
+    transform 280ms var(--ds-ease),
+    box-shadow 280ms var(--ds-ease);
+}
+
+.portal-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--ds-pricing-shadow-hover, 0 16px 40px rgba(10, 37, 64, 0.14));
+}
+
+.portal-card__icon {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  margin-bottom: 1.35rem;
+  border-radius: 50%;
+  background: #e3f2fa;
+  color: var(--ds-landing-header-bg, #16334d);
+}
+
+.portal-card__icon svg {
+  width: 2rem;
+  height: 2rem;
+}
+
+.portal-card__title {
+  margin: 0 0 0.85rem;
+  font-size: clamp(1.15rem, 2vw, 1.35rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ds-pricing-heading, #0a2540);
+}
+
+.portal-card__text {
+  margin: 0 0 1.75rem;
+  max-width: 28ch;
+  font-size: clamp(0.875rem, 1.25vw, 0.9375rem);
+  line-height: 1.6;
+  color: var(--ds-pricing-subtitle, #4f566b);
+  flex: 1 1 auto;
+}
+
+.portal-card__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.75rem 1.25rem;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+  background: var(--ds-landing-header-bg, #16334d);
+  border: 2px solid var(--ds-landing-header-bg, #16334d);
+  border-radius: var(--ds-radius-sm, 10px);
+  transition:
+    transform var(--ds-duration),
+    box-shadow var(--ds-duration),
+    background-color var(--ds-duration);
+  transition-timing-function: var(--ds-ease);
+}
+
+.portal-card__btn:hover {
+  background: var(--ds-landing-navy, #1a365d);
+  border-color: var(--ds-landing-navy, #1a365d);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(22, 51, 77, 0.28);
+}
+
+.portal-card__btn:focus-visible {
+  outline: 2px solid var(--ds-landing-sky, #a0d8ef);
+  outline-offset: 3px;
+}
+
+.portal-card__btn:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 720px) {
+  .portal-select__grid {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+    margin-inline: auto;
+  }
+
+  .portal-card {
+    padding: 1.75rem 1.35rem;
+  }
+
+  .portal-card:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.portal-select__back {
+  margin: clamp(1.75rem, 4vw, 2.25rem) 0 0;
+  text-align: center;
+}
+
+.portal-select__back a {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ds-pricing-subtitle, #4f566b);
+  text-decoration: none;
+  transition: color var(--ds-duration) var(--ds-ease);
+}
+
+.portal-select__back a:hover {
+  color: var(--ds-landing-header-bg, #16334d);
+}
+
+.portal-select__back a:focus-visible {
+  outline: 2px solid var(--ds-landing-sky, #a0d8ef);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portal-card,
+  .portal-card__btn {
+    transition: none;
+  }
+
+  .portal-card:hover {
+    transform: none;
+  }
+}

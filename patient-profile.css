@@ -1,0 +1,488 @@
+@import url("./dentscan-theme.css");
+
+:root {
+  --pp-bg: #f3f5f7;
+  --pp-navy: var(--ds-landing-header-bg, #16334d);
+  --pp-muted: #64748b;
+  --pp-card: #ffffff;
+  --pp-green: #22a06b;
+  --pp-whatsapp: #25d366;
+  --pp-radius-lg: 1.15rem;
+  --pp-radius-md: 0.85rem;
+  --pp-shadow: 0 10px 28px rgba(22, 51, 77, 0.08);
+  --pp-nav-height: var(--patient-nav-height, 4.25rem);
+  --pp-transition: var(--ds-duration) var(--ds-ease);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body.patient-profile-page {
+  font-family: var(--ds-font);
+  color: var(--pp-navy);
+  background: var(--pp-bg);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Header */
+.patient-profile-header {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr 2.5rem;
+  align-items: center;
+  gap: 0.5rem;
+  width: min(100%, var(--patient-dashboard-max, 42rem));
+  margin: 0 auto;
+  padding: var(--patient-shell-pad-y, 1rem) var(--patient-shell-pad-x, 1rem) 0.25rem;
+}
+
+.patient-profile-header__back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--pp-navy);
+  text-decoration: none;
+  border-radius: 50%;
+  transition: background var(--pp-transition);
+}
+
+.patient-profile-header__back svg {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.patient-profile-header__back:hover,
+.patient-profile-header__back:focus-visible {
+  background: #e8eef3;
+  outline: none;
+}
+
+.patient-profile-header__logo {
+  justify-self: center;
+  line-height: 0;
+}
+
+.patient-profile-header__logo img {
+  display: block;
+  width: 2.85rem;
+  height: auto;
+}
+
+.patient-profile-header__avatar {
+  justify-self: end;
+  width: 2.5rem;
+  height: 2.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #e3f2fa;
+  color: var(--pp-navy);
+}
+
+.patient-profile-header__avatar svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+/* Main */
+.patient-profile {
+  width: min(100%, var(--patient-dashboard-max, 42rem));
+  margin: 0 auto;
+  padding: var(--patient-shell-pad-y, 1rem) var(--patient-shell-pad-x, 1rem)
+    calc(var(--pp-nav-height) + 1.15rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.15rem, 2.5vw, 1.5rem);
+}
+
+/* Identity */
+.profile-identity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.65rem;
+}
+
+.profile-identity__avatar-wrap {
+  position: relative;
+  margin-bottom: 0.25rem;
+}
+
+.profile-identity__avatar {
+  width: 5.5rem;
+  height: 5.5rem;
+  border-radius: 50%;
+  background: var(--pp-navy);
+  color: #fff;
+  display: grid;
+  place-items: center;
+}
+
+.profile-identity__avatar svg {
+  width: 2.35rem;
+  height: 2.35rem;
+}
+
+.profile-identity__edit {
+  position: absolute;
+  right: 0.15rem;
+  bottom: 0.15rem;
+  width: 2rem;
+  height: 2rem;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #9ec5e4;
+  color: var(--pp-navy);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(22, 51, 77, 0.15);
+}
+
+.profile-identity__edit svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.profile-identity__name {
+  margin: 0;
+  font-size: clamp(1.25rem, 4.2vw, 1.5rem);
+  font-weight: 700;
+  line-height: var(--patient-line-tight, 1.35);
+  letter-spacing: -0.01em;
+}
+
+.profile-identity__contact {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.profile-identity__contact li {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-size: var(--patient-text-base, 0.9375rem);
+  line-height: var(--patient-line, 1.5);
+  color: var(--pp-muted);
+}
+
+.profile-identity__contact svg {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+.profile-identity__contact a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.profile-identity__contact a:hover {
+  color: var(--pp-navy);
+}
+
+/* Sections */
+.profile-section__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.profile-section__title {
+  margin: 0 0 0.6rem;
+  font-size: var(--patient-text-lg, 1.0625rem);
+  font-weight: 700;
+  color: var(--pp-navy);
+}
+
+.profile-section__head .profile-section__title {
+  margin-bottom: 0;
+}
+
+.profile-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  border-radius: 999px;
+}
+
+.profile-badge--active {
+  color: var(--pp-green);
+  background: rgba(34, 160, 107, 0.12);
+}
+
+.profile-badge__dot {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Insurance card */
+.insurance-card {
+  position: relative;
+  overflow: hidden;
+  padding: 1.05rem 1.15rem;
+  border-radius: var(--pp-radius-lg);
+  background: linear-gradient(145deg, #1a3a5a 0%, #16334d 100%);
+  color: #fff;
+  box-shadow: var(--pp-shadow);
+}
+
+.insurance-card__shield {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4.5rem;
+  height: 4.5rem;
+  color: #fff;
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+.insurance-card__label {
+  margin: 0 0 0.15rem;
+  font-size: var(--patient-text-sm, 0.8125rem);
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.insurance-card__value {
+  margin: 0 0 0.75rem;
+  font-size: var(--patient-text-base, 0.9375rem);
+  font-weight: 700;
+  line-height: var(--patient-line-tight, 1.35);
+}
+
+.insurance-card__value--mono {
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+
+.insurance-card__meta {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1rem;
+}
+
+.insurance-card__meta .insurance-card__value {
+  margin-bottom: 0;
+}
+
+/* Clinic card */
+.clinic-card {
+  background: var(--pp-card);
+  border-radius: var(--pp-radius-lg);
+  padding: 1.05rem 1.15rem;
+  box-shadow: var(--pp-shadow);
+}
+
+.clinic-card__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin-bottom: 0.85rem;
+}
+
+.clinic-card__icon {
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  display: grid;
+  place-items: center;
+  border-radius: 0.55rem;
+  background: #e8f4fc;
+  color: #3d7fa8;
+}
+
+.clinic-card__icon svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.clinic-card__name {
+  margin: 0 0 0.2rem;
+  font-size: var(--patient-text-base, 0.9375rem);
+  font-weight: 700;
+}
+
+.clinic-card__address {
+  margin: 0;
+  font-size: var(--patient-text-sm, 0.8125rem);
+  color: var(--pp-muted);
+  line-height: var(--patient-line, 1.5);
+}
+
+.clinic-card__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+  margin-bottom: 0.85rem;
+}
+
+.clinic-card__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.75rem;
+  font-family: inherit;
+  font-size: var(--patient-text-sm, 0.8125rem);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--pp-radius-md);
+  transition: opacity var(--pp-transition);
+}
+
+.clinic-card__btn svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.clinic-card__btn--call {
+  color: #fff;
+  background: var(--pp-navy);
+}
+
+.clinic-card__btn--whatsapp {
+  color: #fff;
+  background: var(--pp-whatsapp);
+}
+
+.clinic-card__btn:hover {
+  opacity: 0.92;
+}
+
+.clinic-card__hours {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #e8edf2;
+}
+
+.clinic-card__hours > svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+  color: var(--pp-muted);
+}
+
+.clinic-card__hours-title {
+  margin: 0 0 0.25rem;
+  font-size: var(--patient-text-sm, 0.8125rem);
+  font-weight: 700;
+  color: var(--pp-navy);
+}
+
+.clinic-card__hours-line {
+  margin: 0;
+  font-size: var(--patient-text-sm, 0.8125rem);
+  color: var(--pp-muted);
+  line-height: var(--patient-line, 1.5);
+}
+
+/* Menu */
+.profile-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.profile-menu__item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.85rem 1rem;
+  font-family: inherit;
+  font-size: var(--patient-text-base, 0.9375rem);
+  font-weight: 600;
+  color: var(--pp-navy);
+  text-align: left;
+  text-decoration: none;
+  background: var(--pp-card);
+  border: none;
+  border-radius: var(--pp-radius-md);
+  box-shadow: var(--pp-shadow);
+  cursor: pointer;
+  transition: background var(--pp-transition);
+}
+
+.profile-menu__item:hover,
+.profile-menu__item:focus-visible {
+  background: #f8fafc;
+  outline: none;
+}
+
+.profile-menu__item--danger {
+  color: #dc4c4c;
+}
+
+.profile-menu__icon {
+  display: grid;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  color: inherit;
+  flex-shrink: 0;
+}
+
+.profile-menu__icon svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.profile-menu__label {
+  flex: 1;
+}
+
+.profile-menu__chevron {
+  width: 1rem;
+  height: 1rem;
+  color: var(--pp-muted);
+  flex-shrink: 0;
+}
+
+@media (max-width: 480px) {
+  .insurance-card__meta {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .patient-profile-header__back,
+  .clinic-card__btn,
+  .profile-menu__item {
+    transition: none;
+  }
+}

@@ -1,0 +1,66 @@
+/* Doctor registration */
+.page-doctor-register .patient-register-card {
+  width: min(100%, 480px);
+}
+
+.doctor-register-card {
+  text-align: center;
+}
+
+.doctor-register-card .doctor-login-badge {
+  margin-bottom: 1rem;
+}
+
+.doctor-register-submit {
+  margin-top: 0.5rem;
+  color: var(--ds-landing-header-bg, #16334d);
+  font-weight: 600;
+}
+
+.doctor-register-select-wrap {
+  position: relative;
+}
+
+.doctor-register-select-wrap::after {
+  content: "";
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-right: 2px solid var(--ds-muted);
+  border-bottom: 2px solid var(--ds-muted);
+  transform: translateY(-65%) rotate(45deg);
+  pointer-events: none;
+}
+
+.doctor-register-select-wrap select {
+  width: 100%;
+  height: 3rem;
+  padding: 0 2.25rem 0 1rem;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  color: var(--ds-heading);
+  background: var(--ds-surface);
+  border: 1px solid #d1d9e0;
+  border-radius: var(--ds-radius-sm);
+  outline: none;
+  appearance: none;
+  cursor: pointer;
+  transition:
+    border-color var(--ds-duration) var(--ds-ease),
+    box-shadow var(--ds-duration) var(--ds-ease);
+}
+
+.doctor-register-select-wrap select:invalid {
+  color: #94a3b8;
+}
+
+.doctor-register-select-wrap select:focus {
+  border-color: #9ec5e4;
+  box-shadow: 0 0 0 3px rgba(158, 197, 228, 0.35);
+}
+
+.doctor-register-select-wrap select option {
+  color: var(--ds-heading);
+}

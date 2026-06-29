@@ -1,0 +1,31 @@
+/**
+ * Shared patient portal layout & typography — comfortable reading sizes.
+ */
+:root {
+  --patient-shell-max: 42rem;
+  --patient-dashboard-max: 42rem;
+  --patient-shell-pad-x: clamp(1rem, 4.5vw, 1.35rem);
+  --patient-shell-pad-y: clamp(0.85rem, 2.5vw, 1.25rem);
+  --patient-text-base: 0.9375rem;
+  --patient-text-sm: 0.8125rem;
+  --patient-text-lg: 1.0625rem;
+  --patient-text-xl: 1.375rem;
+  --patient-line: 1.5;
+  --patient-line-tight: 1.35;
+  --patient-nav-height: 4.25rem;
+}
+
+html:has(.patient-dashboard-page),
+html:has(.patient-profile-page),
+html:has(.patient-history-page),
+html:has(.booking-treatment-page) {
+  font-size: 100%;
+}
+
+body.patient-dashboard-page,
+body.patient-profile-page,
+body.patient-history-page,
+body.booking-treatment-page {
+  font-size: var(--patient-text-base);
+  line-height: var(--patient-line);
+}

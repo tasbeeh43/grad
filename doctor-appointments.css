@@ -1,0 +1,633 @@
+@import url("./dentscan-theme.css");
+
+.doctor-appointments-page {
+  --ap-bg: #f8f9fa;
+  --ap-navy: #0d1b2a;
+  --ap-muted: #6c757d;
+  --ap-blue: #2d9cdb;
+  --ap-blue-bg: #ebf5f9;
+  --ap-border: #dee2e6;
+  --ap-radius: 12px;
+}
+
+body.doctor-appointments-page {
+  background: var(--ap-bg);
+}
+
+body.doctor-appointments-page .doctor-dash-body {
+  background: var(--ap-bg);
+}
+
+.appointments-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 1rem 1.35rem 0.5rem;
+  background: var(--ap-bg);
+}
+
+.appointments-topbar .doctor-dash-topbar__menu {
+  display: none;
+  margin-right: auto;
+}
+
+.appointments-topbar .doctor-dash-search {
+  max-width: 22rem;
+  flex: 1;
+}
+
+.appointments-main {
+  width: min(100%, 1400px);
+  margin: 0 auto;
+  padding: 0 1.35rem 1.5rem;
+}
+
+.appointments-intro {
+  margin-bottom: 1.25rem;
+}
+
+.appointments-intro__title {
+  margin: 0 0 0.35rem;
+  font-size: clamp(1.5rem, 4vw, 1.85rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ap-navy);
+}
+
+.appointments-intro__subtitle {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ap-muted);
+}
+
+.appointments-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 1.15rem;
+  align-items: start;
+}
+
+.online-requests {
+  padding: 1.15rem;
+  background: var(--ap-blue-bg);
+  border-radius: var(--ap-radius);
+  border: 1px solid #d4e8f2;
+}
+
+.online-requests__head {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 1rem;
+}
+
+.online-requests__title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ap-navy);
+}
+
+.online-requests__count {
+  min-width: 1.5rem;
+  height: 1.5rem;
+  padding: 0 0.45rem;
+  display: inline-grid;
+  place-items: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--ap-navy);
+  border-radius: 999px;
+}
+
+.online-requests__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.online-requests__empty,
+.schedule-table__empty {
+  margin: 0;
+  padding: 1.25rem 0.5rem;
+  font-size: 0.85rem;
+  color: var(--ap-muted);
+  text-align: center;
+}
+
+.request-card {
+  position: relative;
+  padding: 1rem 1rem 0.95rem;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(13, 27, 42, 0.06);
+}
+
+.request-card__tag {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ap-blue);
+  background: #d4ecf8;
+  border-radius: 6px;
+}
+
+.request-card__name {
+  margin: 0 0 0.35rem;
+  padding-right: 5.5rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ap-navy);
+  text-transform: capitalize;
+}
+
+.request-card__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-bottom: 0.85rem;
+}
+
+.request-card__meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  color: var(--ap-muted);
+}
+
+.request-card__meta svg {
+  width: 0.9rem;
+  height: 0.9rem;
+  flex-shrink: 0;
+}
+
+.request-card__actions {
+  display: flex;
+  gap: 0.55rem;
+}
+
+.request-card__confirm,
+.request-card__decline {
+  flex: 1;
+  min-height: 2.35rem;
+  padding: 0.5rem 0.75rem;
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.request-card__confirm {
+  color: #fff;
+  background: var(--ap-navy);
+  border: none;
+}
+
+.request-card__confirm:hover {
+  background: #1a365d;
+}
+
+.request-card__decline {
+  color: #eb5757;
+  background: #fff;
+  border: 1.5px solid #f5b8b8;
+}
+
+.request-card__decline:hover {
+  background: #fff5f5;
+}
+
+.walkin-panel {
+  padding: 1.2rem 1.15rem 1.15rem;
+  background: #fff;
+  border-radius: var(--ap-radius);
+  border: 1px solid #e8ecef;
+  box-shadow: 0 2px 10px rgba(13, 27, 42, 0.06);
+}
+
+.walkin-panel__title {
+  margin: 0 0 1rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ap-navy);
+}
+
+.walkin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.walkin-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.walkin-form__field label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ap-muted);
+}
+
+.walkin-form__field input,
+.walkin-form__field select,
+.walkin-form__field textarea {
+  width: 100%;
+  min-height: 2.65rem;
+  padding: 0.6rem 0.85rem;
+  font-family: inherit;
+  font-size: 0.875rem;
+  color: var(--ap-navy);
+  background: #f1f3f5;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.walkin-form__field input::placeholder,
+.walkin-form__field textarea::placeholder {
+  color: #adb5bd;
+}
+
+.walkin-form__field input:focus,
+.walkin-form__field select:focus,
+.walkin-form__field textarea:focus {
+  border-color: #b8dff0;
+  background: #fff;
+}
+
+.walkin-form__field textarea {
+  min-height: 5.5rem;
+  resize: vertical;
+}
+
+.walkin-form__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+}
+
+.walkin-form__submit {
+  width: 100%;
+  min-height: 2.85rem;
+  margin-top: 0.35rem;
+  padding: 0.7rem 1rem;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--ap-navy);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.walkin-form__submit:hover {
+  background: #1a365d;
+}
+
+.walkin-form__submit:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.request-card.is-hidden {
+  display: none;
+}
+
+/* ---------- Today's Schedule ---------- */
+.todays-schedule {
+  margin-top: 1.25rem;
+  padding: 1.25rem 1.25rem 1.5rem;
+  background: #fff;
+  border-radius: var(--ap-radius);
+  border: 1px solid #e8ecef;
+  box-shadow: 0 2px 10px rgba(13, 27, 42, 0.06);
+}
+
+.todays-schedule__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.1rem;
+}
+
+.todays-schedule__title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ap-navy);
+}
+
+.todays-schedule__actions {
+  display: flex;
+  gap: 0.55rem;
+}
+
+.schedule-toolbar-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.9rem;
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ap-navy);
+  background: #f1f3f5;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.schedule-toolbar-btn:hover {
+  background: #e9ecef;
+}
+
+.schedule-toolbar-btn svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.schedule-table-wrap {
+  overflow-x: auto;
+}
+
+.schedule-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.schedule-table thead th {
+  padding: 0.85rem 0.85rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ap-muted);
+  text-align: left;
+  background: #f8f9fa;
+  border-bottom: 1px solid #e8ecef;
+}
+
+.schedule-table thead th:first-child {
+  border-top-left-radius: 8px;
+}
+
+.schedule-table thead th:last-child {
+  border-top-right-radius: 8px;
+  text-align: right;
+}
+
+.schedule-table tbody td {
+  padding: 1rem 0.85rem;
+  border-bottom: 1px solid #f1f3f5;
+  color: var(--ap-navy);
+  vertical-align: middle;
+}
+
+.schedule-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.schedule-table__time {
+  font-weight: 700;
+  color: #1a3d6a;
+  white-space: nowrap;
+}
+
+.schedule-table__name {
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.schedule-name-link {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.schedule-name-link:hover,
+.schedule-name-link:focus-visible {
+  color: var(--ap-navy, #0d1b2a);
+  border-bottom-color: currentColor;
+  outline: none;
+}
+
+.schedule-table__phone {
+  color: var(--ap-muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.schedule-table__actions-col {
+  width: 1%;
+  white-space: nowrap;
+}
+
+.schedule-table__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.35rem;
+}
+
+.row-action {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  color: #6c757d;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.row-action:hover {
+  background: #f1f3f5;
+  color: var(--ap-navy);
+}
+
+.row-action svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.treatment-pill,
+.source-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.65rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 999px;
+}
+
+.treatment-pill--cleaning {
+  color: var(--ap-blue);
+  background: #d4ecf8;
+}
+
+.treatment-pill--filling {
+  color: #5b8def;
+  background: #dde7fa;
+}
+
+.treatment-pill--xray {
+  color: #6b7280;
+  background: #e5e7eb;
+}
+
+.treatment-pill--root-canal {
+  color: #c2410c;
+  background: #ffe4d4;
+}
+
+.source-pill--online {
+  color: var(--ap-blue);
+  background: #d4ecf8;
+}
+
+.source-pill--walkin {
+  color: #16a34a;
+  background: #d9f2e3;
+}
+
+.status-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.status-dot::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+}
+
+.status-dot--confirmed {
+  color: #16a34a;
+}
+
+.status-dot--confirmed::before {
+  background: #16a34a;
+}
+
+.status-dot--pending {
+  color: #f2994a;
+}
+
+.status-dot--pending::before {
+  background: #f2994a;
+}
+
+.status-dot--cancelled {
+  color: #eb5757;
+}
+
+.status-dot--cancelled::before {
+  background: #eb5757;
+}
+
+@media (max-width: 768px) {
+  .schedule-table thead {
+    display: none;
+  }
+
+  .schedule-table tbody td {
+    border-bottom: 0;
+    padding: 0.45rem 0;
+  }
+
+  .schedule-table tbody tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem 0.85rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid #f1f3f5;
+  }
+
+  .schedule-table tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .schedule-table__name {
+    grid-column: 1 / -1;
+  }
+
+  .schedule-table__actions {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 1024px) {
+  .appointments-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 1100px) {
+  .appointments-topbar .doctor-dash-topbar__menu {
+    display: grid;
+    place-items: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .appointments-topbar {
+    justify-content: stretch;
+    padding-top: 0.75rem;
+  }
+
+  .appointments-topbar .doctor-dash-search {
+    max-width: none;
+  }
+
+  .walkin-form__row {
+    grid-template-columns: 1fr;
+  }
+
+  .request-card__name {
+    padding-right: 0;
+    padding-top: 1.75rem;
+  }
+
+  .request-card__tag {
+    top: 0.75rem;
+    right: 0.75rem;
+  }
+}

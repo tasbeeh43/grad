@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Choose Your Next Step — DentScan</title>
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/portal-select.css">
+</head>
+<body class="page-portal-select">
+  <main class="portal-select">
+    <div class="portal-select__container">
+      <header class="portal-select__head">
+        <h1 class="portal-select__title">Choose Your Next Step</h1>
+        <p class="portal-select__subtitle">
+          Log in to your account or create a new one to get started.
+        </p>
+      </header>
+
+      <div class="portal-select__grid">
+        <article class="portal-card">
+          <div class="portal-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+              <path d="M10 17l5-5-5-5"/>
+              <path d="M15 12H3"/>
+            </svg>
+          </div>
+          <h2 class="portal-card__title">Welcome Back</h2>
+          <p class="portal-card__text">
+            Access your records and manage your profile with clinical precision and ease.
+          </p>
+          <a id="auth-login-link" href="login.html" class="portal-card__btn">Log In</a>
+        </article>
+
+        <article class="portal-card">
+          <div class="portal-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M19 8v6"/>
+              <path d="M16 11h6"/>
+            </svg>
+          </div>
+          <h2 class="portal-card__title">New to DentScan?</h2>
+          <p class="portal-card__text">
+            Join our modern dental care ecosystem today and experience human-centric care.
+          </p>
+          <a id="auth-signup-link" href="register.html" class="portal-card__btn">Sign Up</a>
+        </article>
+      </div>
+
+      <p class="portal-select__back">
+        <a id="auth-back-link" href="get-started.html">← Back to portal selection</a>
+      </p>
+    </div>
+  </main>
+
+  <script src="js/auth-choice.js"></script>
+</body>
+</html>

@@ -1,0 +1,421 @@
+@import url("./dentscan-theme.css");
+
+:root {
+  --br-navy: var(--ds-landing-header-bg, #16334d);
+  --br-muted: #64748b;
+  --br-bg: #f3f5f7;
+  --br-card: #ffffff;
+  --br-accent: #e8f4fc;
+  --br-accent-deep: #d4ecf8;
+  --br-radius: 0.85rem;
+  --br-shadow: 0 6px 18px rgba(22, 51, 77, 0.08);
+  --br-danger: #c53030;
+  --br-danger-bg: #fff5f5;
+}
+
+body.booking-review-page {
+  margin: 0;
+  font-family: var(--ds-font);
+  color: var(--br-navy);
+  background: var(--br-bg);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  font-size: var(--patient-text-base);
+  line-height: var(--patient-line);
+}
+
+.booking-review {
+  width: min(100%, var(--patient-dashboard-max, 42rem));
+  margin: 0 auto;
+  padding: 0.35rem var(--patient-shell-pad-x, 1rem)
+    calc(var(--patient-nav-height, 4.25rem) + 1.15rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.booking-review__meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.booking-review__step {
+  margin: 0;
+  font-size: var(--patient-text-sm, 0.8125rem);
+  font-weight: 600;
+  color: var(--br-muted);
+}
+
+.booking-review__label {
+  margin: 0;
+  font-size: var(--patient-text-sm, 0.8125rem);
+  font-weight: 600;
+  color: var(--br-navy);
+}
+
+.booking-review__progress {
+  height: 0.35rem;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+.booking-review__progress-fill {
+  height: 100%;
+  width: 100%;
+  border-radius: inherit;
+  background: var(--br-navy);
+  transition: width 0.25s ease;
+}
+
+.booking-review__heading {
+  margin: 0.1rem 0 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--br-navy);
+}
+
+.review-treatment {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 1rem 1.05rem;
+  background: var(--br-accent);
+  border-radius: var(--br-radius);
+}
+
+.review-treatment__icon {
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  display: grid;
+  place-items: center;
+  border-radius: 0.6rem;
+  background: #fff;
+}
+
+.review-treatment__icon img {
+  width: 1.5rem;
+  height: 1.5rem;
+  object-fit: contain;
+}
+
+.review-treatment__icon svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  color: #5b9fd4;
+}
+
+.review-treatment__eyebrow {
+  margin: 0;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--br-muted);
+}
+
+.review-treatment__title {
+  margin: 0.2rem 0 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--br-navy);
+}
+
+.review-treatment__duration {
+  margin: 0.15rem 0 0;
+  font-size: var(--patient-text-sm, 0.8125rem);
+  font-weight: 500;
+  color: var(--br-muted);
+}
+
+.review-detail-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.review-detail-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.85rem 0.9rem;
+  background: var(--br-card);
+  border-radius: var(--br-radius);
+  box-shadow: var(--br-shadow);
+}
+
+.review-detail-card__icon {
+  width: 1.35rem;
+  height: 1.35rem;
+  color: #5b9fd4;
+}
+
+.review-detail-card__icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.review-detail-card__label {
+  margin: 0;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--br-muted);
+}
+
+.review-detail-card__value {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--br-navy);
+}
+
+.review-clinic {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.95rem 1rem;
+  background: var(--br-card);
+  border-radius: var(--br-radius);
+  box-shadow: var(--br-shadow);
+}
+
+.review-clinic__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.review-clinic__head {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.review-clinic__head svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex-shrink: 0;
+  color: #5b9fd4;
+}
+
+.review-clinic__label {
+  margin: 0;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--br-muted);
+}
+
+.review-clinic__name {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--br-navy);
+}
+
+.review-clinic__address {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--br-muted);
+}
+
+.review-clinic__map {
+  flex-shrink: 0;
+  width: 4.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.review-clinic__map img {
+  width: 100%;
+  height: auto;
+  max-height: 6.25rem;
+  object-fit: contain;
+  border-radius: 0.5rem;
+}
+
+.review-notes__label {
+  margin: 0.15rem 0 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--br-navy);
+}
+
+.review-notes__hint {
+  margin: 0.2rem 0 0.45rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--br-muted);
+}
+
+.review-notes__input {
+  width: 100%;
+  min-height: 5.5rem;
+  padding: 0.85rem 1rem;
+  font-family: inherit;
+  font-size: var(--patient-text-sm, 0.8125rem);
+  line-height: 1.5;
+  color: var(--br-navy);
+  background: var(--br-accent);
+  border: 1px solid transparent;
+  border-radius: var(--br-radius);
+  resize: vertical;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.review-notes__input::placeholder {
+  color: #94a3b8;
+}
+
+.review-notes__input:focus {
+  outline: none;
+  border-color: #a8c4d8;
+  background: var(--br-accent-deep);
+}
+
+.review-confirm-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 1.25rem 1.15rem 1.15rem;
+  text-align: center;
+  color: #fff;
+  background: var(--br-navy);
+  border-radius: var(--br-radius);
+  box-shadow: 0 10px 28px rgba(22, 51, 77, 0.22);
+}
+
+.review-confirm-box__icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.review-confirm-box__icon svg {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.review-confirm-box__title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.review-confirm-box__text {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.review-confirm-box__btn {
+  width: 100%;
+  min-height: 2.85rem;
+  margin-top: 0.25rem;
+  padding: 0.7rem 1rem;
+  font-family: inherit;
+  font-size: var(--patient-text-base, 0.9375rem);
+  font-weight: 700;
+  color: var(--br-navy);
+  background: #fff;
+  border: none;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.review-confirm-box__btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.review-confirm-box__btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.review-policy {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding: 0.85rem 0.95rem;
+  background: #eef2f6;
+  border-radius: var(--br-radius);
+}
+
+.review-policy svg {
+  flex-shrink: 0;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: 0.1rem;
+  color: var(--br-muted);
+}
+
+.review-policy p {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--br-muted);
+}
+
+.review-policy strong {
+  color: var(--br-navy);
+}
+
+.review-cancel-btn {
+  width: 100%;
+  min-height: 2.85rem;
+  padding: 0.7rem 1rem;
+  font-family: inherit;
+  font-size: var(--patient-text-base, 0.9375rem);
+  font-weight: 600;
+  color: var(--br-danger);
+  background: var(--br-danger-bg);
+  border: 1.5px solid #f5b8b8;
+  border-radius: var(--br-radius);
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.review-cancel-btn:hover {
+  background: #ffe8e8;
+  border-color: #e8a0a0;
+}
+
+.review-cancel-btn:focus-visible {
+  outline: 2px solid var(--br-danger);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .review-confirm-box__btn,
+  .review-cancel-btn {
+    transition: none;
+  }
+
+  .review-confirm-box__btn:hover {
+    transform: none;
+  }
+}

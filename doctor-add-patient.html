@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DentScan - Add Patient</title>
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/doctor-workflow.css">
+</head>
+<body>
+  <main class="auth-page">
+    <section class="auth-card auth-card-wide">
+      <a href="doctor-patients.html" class="auth-logo" aria-label="Back to patients">
+        <img src="images/logo.png" alt="DentScan Logo">
+      </a>
+
+      <h1>Add New Patient</h1>
+      <p class="subtitle">Enter patient data to create a new record</p>
+
+      <form class="auth-form" id="addPatientForm" action="#" method="post" novalidate>
+        <div class="grid-2">
+          <div>
+            <label for="patientName">Full Name</label>
+            <input id="patientName" name="patientName" type="text" placeholder="Enter full name" required>
+          </div>
+          <div>
+            <label for="patientAge">Age</label>
+            <input id="patientAge" name="patientAge" type="number" min="1" max="120" placeholder="e.g. 28" required>
+          </div>
+
+          <div>
+            <label for="patientPhone">Phone Number</label>
+            <input id="patientPhone" name="patientPhone" type="tel" placeholder="+20 100 000 0000" required>
+          </div>
+          <div>
+            <label for="patientLastVisit">Last Visit</label>
+            <input id="patientLastVisit" name="patientLastVisit" type="date" required>
+          </div>
+        </div>
+
+        <label for="patientGender">Gender</label>
+        <select id="patientGender" name="patientGender" required>
+          <option value="" selected disabled>Select Gender</option>
+          <option value="female">Female</option>
+          <option value="male">Male</option>
+        </select>
+
+        <label for="caseStatus">Case Status</label>
+        <select id="caseStatus" name="caseStatus" required>
+          <option value="Under Treatment">Under Treatment</option>
+          <option value="Follow-up">Follow-up</option>
+          <option value="Completed">Completed</option>
+        </select>
+
+        <label for="caseNotes">Medical Notes</label>
+        <textarea class="textarea" id="caseNotes" name="caseNotes" placeholder="Initial diagnosis / treatment notes"></textarea>
+
+        <label for="patientScan">Upload X-ray / Scan</label>
+        <input id="patientScan" name="patientScan" type="file" accept="image/*,.pdf,.dcm">
+
+        <button type="submit" class="auth-btn">Add Patient</button>
+      </form>
+
+      <p class="switch-text">
+        <a href="doctor-patients.html">Back to Patients</a>
+      </p>
+    </section>
+  </main>
+  <div class="toast-wrap" id="toastWrap"></div>
+  <script src="js/api-client.js"></script>
+  <script src="js/doctor-session.js"></script>
+  <script src="js/doctor-workflow-data.js"></script>
+  <script src="js/doctor-add-patient.js"></script>
+</body>
+</html>
+

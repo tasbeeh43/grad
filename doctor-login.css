@@ -1,0 +1,43 @@
+/* Doctor login — matches portal design (white canvas + Doctor Portal badge) */
+.page-doctor-login {
+  background: #fff;
+}
+
+.page-doctor-login .patient-login-footer {
+  background: #fff;
+  border-top-color: #e8ecf0;
+}
+
+.doctor-login-card {
+  text-align: center;
+}
+
+.doctor-login-badge {
+  display: inline-block;
+  margin: 0 auto 1.15rem;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ds-landing-header-bg, #16334d);
+  background: #e3f2fa;
+  border-radius: var(--ds-radius-pill);
+}
+
+.doctor-login-card .patient-login-card__title {
+  margin-top: 0;
+}
+
+.doctor-login-submit {
+  color: var(--ds-landing-header-bg, #16334d);
+}
+
+.doctor-login-register a {
+  font-weight: 600;
+  color: var(--ds-landing-header-bg, #16334d);
+}
+
+.doctor-login-register a:hover {
+  color: var(--ds-landing-navy, #1a365d);
+}

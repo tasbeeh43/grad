@@ -1,0 +1,274 @@
+@import url("./dentscan-theme.css");
+
+:root {
+  --appt-text: var(--ds-heading);
+  --appt-text-soft: var(--ds-muted);
+  --appt-mint: var(--ds-accent);
+  --appt-mint-soft: var(--ds-patient-mint-soft);
+  --appt-panel: color-mix(in srgb, var(--ds-accent) 12%, var(--ds-surface));
+  --appt-card: var(--ds-surface);
+  --appt-bg: var(--ds-patient-canvas);
+  --appt-status-approved: #6fbd86;
+  --appt-status-cancel: #f0817a;
+  --appt-status-waiting: #cdbf3e;
+  --appt-shadow: var(--ds-shadow-sm);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body.appointments-page {
+  font-family: var(--ds-font);
+  color: var(--appt-text);
+  background:
+    radial-gradient(circle at 12% 8%, var(--appt-mint-soft) 0%, transparent 38%),
+    radial-gradient(circle at 92% 92%, var(--appt-mint-soft) 0%, transparent 42%),
+    var(--appt-bg);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Top bar ---------- */
+.appointments-topbar {
+  width: min(96vw, 1100px);
+  margin: 1.25rem auto 0;
+  padding: 0 1rem;
+  display: flex;
+  align-items: center;
+}
+
+/* re-uses .booking-back from patient-booking.css */
+
+/* ---------- Main panel ---------- */
+.appointments-main {
+  flex: 1;
+  display: grid;
+  place-items: start center;
+  padding: 1.5rem 1rem 3rem;
+  width: 100%;
+}
+
+.appointments-panel {
+  width: min(96vw, 760px);
+  background: var(--appt-panel);
+  border-radius: 32px;
+  padding: 2rem 1.75rem 1.75rem;
+  box-shadow: var(--appt-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.appointments-title {
+  margin: 0;
+  font-size: clamp(1.2rem, 2.4vw, 1.5rem);
+  font-weight: 700;
+  color: var(--appt-text);
+  letter-spacing: -0.005em;
+}
+
+/* ---------- Tabs ---------- */
+.appointments-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.appointments-tab {
+  height: 44px;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--appt-card);
+  color: var(--appt-text);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background 220ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    color 220ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 220ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  box-shadow: 0 2px 6px rgba(13, 39, 84, 0.06);
+}
+
+.appointments-tab:hover,
+.appointments-tab:focus-visible {
+  transform: translateY(-1px);
+  outline: none;
+  box-shadow: 0 4px 10px rgba(13, 39, 84, 0.10);
+}
+
+.appointments-tab.is-active {
+  background: var(--appt-mint);
+  color: var(--appt-text);
+  font-weight: 600;
+  box-shadow: 0 6px 14px rgba(95, 210, 210, 0.30);
+}
+
+/* ---------- Cards grid ---------- */
+.appointments-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.appt-card {
+  background: var(--appt-card);
+  border-radius: 18px;
+  padding: 1rem 1.25rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.6rem;
+  box-shadow: 0 4px 12px rgba(13, 39, 84, 0.06);
+  transition: transform 220ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.appt-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(13, 39, 84, 0.10);
+}
+
+.appt-label {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--appt-text);
+}
+
+.appt-datetime {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--appt-mint);
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem;
+}
+
+.appt-datetime .appt-time {
+  color: var(--appt-text);
+  font-weight: 600;
+}
+
+.appt-reason {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--appt-mint);
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.appt-status {
+  margin-top: 0.4rem;
+  width: 100%;
+  height: 36px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #ffffff;
+  letter-spacing: 0.01em;
+  border: 0;
+}
+
+.appt-status--approved {
+  background: var(--appt-status-approved);
+}
+
+.appt-status--cancel {
+  background: var(--appt-status-cancel);
+}
+
+.appt-status--waiting {
+  background: var(--appt-status-waiting);
+}
+
+/* ---------- Empty state ---------- */
+.appointments-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+.empty-text {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--appt-text-soft);
+}
+
+.empty-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 1.5rem;
+  border-radius: 999px;
+  background: var(--appt-mint);
+  color: var(--appt-text);
+  text-decoration: none;
+  font-weight: 600;
+  box-shadow: 0 6px 14px rgba(95, 210, 210, 0.30);
+  transition: transform 220ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.empty-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(95, 210, 210, 0.40);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 600px) {
+  .appointments-panel {
+    padding: 1.5rem 1.25rem 1.25rem;
+    border-radius: 26px;
+  }
+
+  .appointments-tabs {
+    gap: 0.6rem;
+  }
+
+  .appointments-tab {
+    height: 42px;
+    font-size: 0.88rem;
+  }
+
+  .appointments-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .appointments-tab,
+  .appt-card,
+  .empty-cta {
+    transition: none;
+  }
+  .appointments-tab:hover,
+  .appt-card:hover,
+  .empty-cta:hover {
+    transform: none;
+  }
+}

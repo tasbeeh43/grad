@@ -1,0 +1,335 @@
+@import url("./dentscan-theme.css");
+
+:root {
+  --bd-navy: var(--ds-landing-header-bg, #16334d);
+  --bd-muted: #64748b;
+  --bd-bg: #f3f5f7;
+  --bd-card: #ffffff;
+  --bd-accent: #e8f4fc;
+  --bd-radius: 0.85rem;
+  --bd-shadow: 0 6px 18px rgba(22, 51, 77, 0.08);
+}
+
+body.booking-datetime-page {
+  margin: 0;
+  font-family: var(--ds-font);
+  color: var(--bd-navy);
+  background: var(--bd-bg);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  font-size: var(--patient-text-base);
+  line-height: var(--patient-line);
+}
+
+.booking-datetime {
+  width: min(100%, var(--patient-dashboard-max, 42rem));
+  margin: 0 auto;
+  padding: 0.35rem var(--patient-shell-pad-x, 1rem)
+    calc(var(--patient-nav-height, 4.25rem) + 1.15rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.booking-datetime__meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.booking-datetime__step {
+  margin: 0;
+  font-size: var(--patient-text-sm, 0.8125rem);
+  font-weight: 600;
+  color: var(--bd-muted);
+}
+
+.booking-datetime__label {
+  margin: 0;
+  font-size: var(--patient-text-sm, 0.8125rem);
+  font-weight: 600;
+  color: var(--bd-navy);
+}
+
+.booking-datetime__progress {
+  height: 0.35rem;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+.booking-datetime__progress-fill {
+  height: 100%;
+  width: 75%;
+  border-radius: inherit;
+  background: var(--bd-navy);
+  transition: width 0.25s ease;
+}
+
+.booking-summary {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.95rem 1rem;
+  background: var(--bd-card);
+  border-radius: var(--bd-radius);
+  box-shadow: var(--bd-shadow);
+}
+
+.booking-summary__icon {
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  border-radius: 0.65rem;
+  background: var(--bd-accent);
+  overflow: hidden;
+}
+
+.booking-summary__icon img {
+  width: 1.65rem;
+  height: 1.65rem;
+  object-fit: contain;
+}
+
+.booking-summary__icon svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: #5b9fd4;
+}
+
+.booking-summary__title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--bd-navy);
+}
+
+.booking-summary__subtitle {
+  margin: 0.15rem 0 0;
+  font-size: var(--patient-text-sm, 0.8125rem);
+  font-weight: 500;
+  color: var(--bd-muted);
+}
+
+.booking-datetime-calendar {
+  padding: 1rem 1rem 1.1rem;
+  background: var(--bd-card);
+  border-radius: var(--bd-radius);
+  box-shadow: var(--bd-shadow);
+}
+
+.booking-datetime-calendar__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.booking-datetime-calendar__title {
+  margin: 0;
+  flex: 1;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--bd-navy);
+}
+
+.booking-datetime-calendar__nav {
+  width: 2rem;
+  height: 2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: var(--bd-navy);
+  background: #fff;
+  border: 1px solid #d1d9e0;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.booking-datetime-calendar__nav svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.booking-datetime-calendar__nav:hover,
+.booking-datetime-calendar__nav:focus-visible {
+  background: var(--bd-accent);
+  border-color: #a8c4d8;
+  outline: none;
+}
+
+.booking-datetime-calendar__weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.15rem;
+  margin-top: 0.85rem;
+  text-align: center;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--bd-muted);
+}
+
+.booking-datetime-calendar__days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.2rem;
+  margin-top: 0.45rem;
+}
+
+.booking-datetime-calendar__days .cal-day {
+  position: relative;
+  aspect-ratio: 1;
+  min-height: 2.35rem;
+  padding: 0;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--bd-navy);
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.booking-datetime-calendar__days .cal-day:hover:not(:disabled):not(.cal-day--muted) {
+  background: var(--bd-accent);
+}
+
+.booking-datetime-calendar__days .cal-day.is-selected {
+  color: #fff;
+  font-weight: 600;
+  background: var(--bd-navy);
+}
+
+.booking-datetime-calendar__days .cal-day.is-selected:hover {
+  background: #1a365d;
+}
+
+.booking-datetime-calendar__days .cal-day--muted,
+.booking-datetime-calendar__days .cal-day--past {
+  color: #b8c5d1;
+  cursor: default;
+}
+
+.booking-datetime-calendar__days .cal-day--past {
+  cursor: not-allowed;
+}
+
+.booking-datetime-calendar__days .cal-day--available:not(.is-selected)::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0.2rem;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: var(--bd-navy);
+}
+
+.booking-datetime-slots__title {
+  margin: 0.15rem 0 0;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--bd-navy);
+}
+
+.booking-datetime-slots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.booking-datetime-slots .booking-slot {
+  min-height: 2.75rem;
+  padding: 0.65rem 0.75rem;
+  font-family: inherit;
+  font-size: var(--patient-text-sm, 0.8125rem);
+  font-weight: 600;
+  color: var(--bd-navy);
+  background: #fff;
+  border: 1.5px solid var(--bd-navy);
+  border-radius: 0.65rem;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.booking-datetime-slots .booking-slot:hover,
+.booking-datetime-slots .booking-slot:focus-visible {
+  background: var(--bd-accent);
+  outline: none;
+}
+
+.booking-datetime-slots .booking-slot.is-selected {
+  color: #fff;
+  background: var(--bd-navy);
+  border-color: var(--bd-navy);
+}
+
+.booking-datetime__confirm {
+  width: 100%;
+  min-height: 3rem;
+  margin-top: 0.25rem;
+  padding: 0.75rem 1.25rem;
+  font-family: inherit;
+  font-size: var(--patient-text-base, 0.9375rem);
+  font-weight: 600;
+  color: #fff;
+  background: var(--bd-navy);
+  border: none;
+  border-radius: var(--bd-radius);
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(22, 51, 77, 0.2);
+  transition:
+    background 0.2s ease,
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.booking-datetime__confirm:hover:not(:disabled) {
+  background: #1a365d;
+  transform: translateY(-1px);
+}
+
+.booking-datetime__confirm:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.booking-datetime__confirm:focus-visible {
+  outline: 2px solid var(--bd-navy);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .booking-datetime-calendar__nav,
+  .booking-datetime-calendar__days .cal-day,
+  .booking-datetime-slots .booking-slot,
+  .booking-datetime__confirm {
+    transition: none;
+  }
+
+  .booking-datetime__confirm:hover:not(:disabled) {
+    transform: none;
+  }
+}

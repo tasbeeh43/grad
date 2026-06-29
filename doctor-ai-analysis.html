@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI X-Ray Analysis — DentScan</title>
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/doctor-dashboard.css">
+  <link rel="stylesheet" href="css/doctor-ai-analysis.css">
+</head>
+<body class="doctor-dash doctor-ai-page" data-page="ai-analysis">
+  <div class="doctor-dash-shell">
+    <aside class="sidebar doctor-portal-sidebar" id="sidebar" aria-label="Doctor portal navigation"></aside>
+
+    <div class="doctor-dash-body">
+      <main class="ai-main">
+        <header class="ai-topbar">
+          <button type="button" class="doctor-dash-topbar__menu" id="menuBtn" aria-label="Open menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16"/>
+            </svg>
+          </button>
+
+          <label class="ai-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="M20 20l-3-3"/>
+            </svg>
+            <input type="search" placeholder="Search patient or scan ID..." aria-label="Search patient or scan">
+          </label>
+
+          <div class="ai-topbar__actions">
+            <a href="doctor-messages.html" class="ai-iconbtn" aria-label="Notifications">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2.5c.3 0 .5.2.5.5V4"/>
+                <path d="M8.2 5.8A5.5 5.5 0 0 0 6.5 10v2.1c0 .7-.2 1.4-.6 2L5 16h14l-.9-1.9c-.4-.6-.6-1.3-.6-2V10a5.5 5.5 0 0 0-1.7-4.2"/>
+                <path d="M10 18.5a2 2 0 0 0 4 0"/>
+              </svg>
+            </a>
+            <button type="button" class="ai-iconbtn" aria-label="Help">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7"/>
+                <circle cx="12" cy="17" r=".7" fill="currentColor"/>
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <section class="ai-intro">
+          <h1 class="ai-intro__title">AI X-Ray Analysis</h1>
+          <p class="ai-intro__subtitle">
+            Upload high-resolution dental radiographs for instant automated pathology
+            detection and health scoring.
+          </p>
+        </section>
+
+        <section class="ai-grid" aria-label="AI X-Ray analysis workspace">
+          <div class="ai-col-left">
+            <div class="ai-dropzone" id="aiDropzone">
+              <input id="aiScanInput" type="file" accept="image/*,.dcm" hidden>
+              <span class="ai-dropzone__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.6 1.4A4 4 0 0 0 6 19h11.5z"/>
+                  <path d="M12 11v6"/>
+                  <path d="M9.5 13.5L12 11l2.5 2.5"/>
+                </svg>
+              </span>
+
+              <div class="ai-dropzone__preview" id="aiDropzonePreview" hidden>
+                <img id="aiScanPreviewImg" alt="Selected X-ray preview">
+              </div>
+
+              <strong class="ai-dropzone__title" id="aiDropzoneTitle">Drag and drop X-ray images</strong>
+              <span class="ai-dropzone__formats">Supports DICOM, JPEG, and PNG formats (Max 50MB)</span>
+
+              <button type="button" class="ai-analyze-btn" id="aiAnalyzeBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3.5" y="5" width="17" height="14" rx="2"/>
+                  <path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/>
+                </svg>
+                Analyze Scan
+              </button>
+            </div>
+
+            <aside class="ai-tip" role="note">
+              <span class="ai-tip__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M12 8h.01"/>
+                  <path d="M11 12h1v5h1"/>
+                </svg>
+              </span>
+              <div class="ai-tip__body">
+                <p class="ai-tip__title">Upload Tip</p>
+                <p class="ai-tip__text">
+                  For best results, ensure the radiograph is centered and has
+                  minimal noise. High contrast panoramic shots yield the most
+                  accurate cavity detection.
+                </p>
+              </div>
+            </aside>
+          </div>
+
+          <aside class="ai-results" aria-live="polite">
+            <header class="ai-results__head">
+              <h2 class="ai-results__title">Analysis Results</h2>
+              <span class="ai-results__scan">Scan ID: <strong id="aiScanId">#882193</strong></span>
+            </header>
+
+            <section class="ai-score" aria-label="Health score">
+              <div class="ai-score__ring" role="img" aria-label="Health score 85 percent">
+                <svg viewBox="0 0 60 60" aria-hidden="true">
+                  <circle class="ai-score__track" cx="30" cy="30" r="25"/>
+                  <circle
+                    class="ai-score__bar"
+                    cx="30"
+                    cy="30"
+                    r="25"
+                    id="aiScoreBar"
+                    style="stroke-dasharray: 157.08; stroke-dashoffset: 23.56;"
+                  />
+                </svg>
+                <span class="ai-score__value" id="aiScoreValue">85%</span>
+              </div>
+              <div class="ai-score__body">
+                <p class="ai-score__label">Health Score</p>
+                <p class="ai-score__source">From our model</p>
+              </div>
+            </section>
+
+            <section class="ai-analysis-details" aria-label="Analysis details">
+              <h3 class="ai-issues__title">Analysis Result</h3>
+              <p class="ai-analysis-text" id="aiResultText">Upload an X-ray to analyze.</p>
+              
+              <h3 class="ai-issues__title" style="margin-top: 1rem;">Suggested Diagnosis</h3>
+              <p class="ai-analysis-text" id="aiDiagnosis">—</p>
+              
+              <h3 class="ai-issues__title" style="margin-top: 1rem;">Recommendations</h3>
+              <p class="ai-analysis-text" id="aiRecommendations">—</p>
+            </section>
+
+            <footer class="ai-results__footer">
+              <button type="button" class="ai-result-btn ai-result-btn--ghost" id="aiPrintBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 9V3h12v6"/>
+                  <rect x="3" y="9" width="18" height="9" rx="2"/>
+                  <path d="M6 14h12v7H6z"/>
+                </svg>
+                Print
+              </button>
+              <button type="button" class="ai-result-btn ai-result-btn--solid" id="aiSaveBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                  <path d="M17 21v-8H7v8M7 3v5h8"/>
+                </svg>
+                Save Report
+              </button>
+            </footer>
+          </aside>
+        </section>
+
+        <section class="ai-scan-row" aria-label="AI scan overlay">
+          <article class="ai-scan-frame">
+            <span class="ai-scan-frame__label">
+              <span class="ai-scan-frame__dot" aria-hidden="true"></span>
+              AI Analysis Overlay
+            </span>
+
+            <div class="ai-scan-frame__media">
+              <img
+                src="images/patient-xray-oct-2023.png"
+                alt="Panoramic X-ray with AI detection markers"
+                class="ai-scan-frame__img"
+              >
+              <span class="ai-detection ai-detection--1" aria-hidden="true"></span>
+              <span class="ai-detection ai-detection--2" aria-hidden="true"></span>
+            </div>
+
+            <div class="ai-scan-frame__tools" role="toolbar" aria-label="Scan view controls">
+              <button type="button" class="ai-tool-btn" aria-label="Zoom">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="6"/>
+                  <path d="M20 20l-3.2-3.2"/>
+                  <path d="M11 8v6M8 11h6"/>
+                </svg>
+              </button>
+              <button type="button" class="ai-tool-btn" aria-label="Toggle layers">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3l9 4.5-9 4.5L3 7.5 12 3z"/>
+                  <path d="M3 12l9 4.5L21 12"/>
+                  <path d="M3 16.5l9 4.5 9-4.5"/>
+                </svg>
+              </button>
+              <button type="button" class="ai-tool-btn" aria-label="Adjust contrast">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M12 3v18" fill="currentColor"/>
+                  <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <aside class="ai-history" aria-labelledby="historyMatchTitle">
+            <span class="ai-history__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12a9 9 0 1 0 3-6.7"/>
+                <path d="M3 4v5h5"/>
+                <path d="M12 8v5l3 2"/>
+              </svg>
+            </span>
+
+            <h3 class="ai-history__title" id="historyMatchTitle">History Match</h3>
+            <p class="ai-history__text">
+              This scan shows a <strong>12% improvement</strong> in overall bone
+              density compared to the scan from August 2023.
+            </p>
+
+            <div
+              class="ai-history__progress"
+              role="progressbar"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="12"
+              aria-label="Progression"
+            >
+              <span class="ai-history__bar" style="width: 28%;"></span>
+            </div>
+            <p class="ai-history__caption">+12% PROGRESSION</p>
+          </aside>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/api-client.js"></script>
+  <script src="js/doctor-sidebar.js"></script>
+  <script src="js/doctor-session.js"></script>
+  <script src="js/doctor-ai-analysis.js"></script>
+</body>
+</html>

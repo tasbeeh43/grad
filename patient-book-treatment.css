@@ -1,0 +1,253 @@
+@import url("./dentscan-theme.css");
+
+:root {
+  --bt-navy: var(--ds-landing-header-bg, #16334d);
+  --bt-muted: #64748b;
+  --bt-bg: #f3f5f7;
+  --bt-card: #ffffff;
+  --bt-border: #d1d9e0;
+  --bt-radius: 0.85rem;
+  --bt-shadow: 0 6px 18px rgba(22, 51, 77, 0.08);
+  --bt-nav-height: var(--patient-nav-height, 4.25rem);
+}
+
+body.booking-treatment-page {
+  margin: 0;
+  font-family: var(--ds-font);
+  color: var(--bt-navy);
+  background: var(--bt-bg);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+.booking-treatment {
+  width: min(100%, var(--patient-dashboard-max, 42rem));
+  margin: 0 auto;
+  padding: 0.35rem var(--patient-shell-pad-x, 1rem)
+    calc(var(--bt-nav-height) + 1.15rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.booking-treatment__meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.booking-treatment__step {
+  margin: 0;
+  font-size: var(--patient-text-sm, 0.8125rem);
+  font-weight: 600;
+  color: var(--bt-muted);
+}
+
+.booking-treatment__label {
+  margin: 0;
+  font-size: var(--patient-text-sm, 0.8125rem);
+  font-weight: 600;
+  color: var(--bt-navy);
+}
+
+.booking-treatment__progress {
+  height: 0.35rem;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+.booking-treatment__progress-fill {
+  height: 100%;
+  width: 25%;
+  border-radius: inherit;
+  background: var(--bt-navy);
+  transition: width 0.25s ease;
+}
+
+.treatment-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.treatment-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 7rem;
+  padding: 0.9rem 0.65rem 0.85rem;
+  font-family: inherit;
+  text-align: center;
+  color: var(--bt-navy);
+  background: var(--bt-card);
+  border: 2px solid transparent;
+  border-radius: var(--bt-radius);
+  box-shadow: var(--bt-shadow);
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.treatment-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(22, 51, 77, 0.1);
+}
+
+.treatment-card:focus-visible {
+  outline: 2px solid var(--bt-navy);
+  outline-offset: 2px;
+}
+
+.treatment-card.is-selected {
+  border-color: var(--bt-navy);
+  box-shadow: 0 8px 22px rgba(22, 51, 77, 0.12);
+}
+
+.treatment-card__check {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.45rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--bt-navy);
+  color: #fff;
+  opacity: 0;
+  transform: scale(0.85);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.treatment-card__check svg {
+  width: 0.7rem;
+  height: 0.7rem;
+}
+
+.treatment-card.is-selected .treatment-card__check {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.treatment-card__icon {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  color: var(--bt-navy);
+  flex-shrink: 0;
+}
+
+.treatment-card__icon svg {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.treatment-card__icon--image {
+  padding: 0.35rem;
+  border-radius: 0.65rem;
+  background: #e8f4fc;
+}
+
+.treatment-card__icon--image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 2.5rem;
+  max-height: 2.5rem;
+  object-fit: contain;
+  object-position: center;
+}
+
+.treatment-card__title {
+  font-size: var(--patient-text-base, 0.9375rem);
+  font-weight: 700;
+  line-height: var(--patient-line-tight, 1.35);
+}
+
+.treatment-card__desc {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--bt-muted);
+  line-height: 1.35;
+}
+
+.booking-treatment__actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.35rem;
+}
+
+.booking-treatment__next {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.85rem;
+  padding: 0.65rem 1.35rem;
+  font-family: inherit;
+  font-size: var(--patient-text-base, 0.9375rem);
+  font-weight: 600;
+  color: #fff;
+  background: var(--bt-navy);
+  border: none;
+  border-radius: var(--bt-radius);
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(22, 51, 77, 0.2);
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.booking-treatment__next svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.booking-treatment__next:hover:not(:disabled) {
+  background: #1a365d;
+  transform: translateY(-1px);
+}
+
+.booking-treatment__next:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.booking-treatment__next:focus-visible {
+  outline: 2px solid var(--bt-navy);
+  outline-offset: 3px;
+}
+
+@media (max-width: 360px) {
+  .treatment-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .treatment-card {
+    min-height: 5.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .treatment-card,
+  .booking-treatment__next,
+  .booking-treatment__progress-fill {
+    transition: none;
+  }
+
+  .treatment-card:hover {
+    transform: none;
+  }
+}

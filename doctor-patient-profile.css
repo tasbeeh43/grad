@@ -1,0 +1,843 @@
+@import url("./dentscan-theme.css");
+
+.doctor-profile-page {
+  --pf-bg: #f8f9fa;
+  --pf-navy: #0d1b2a;
+  --pf-green: #16a34a;
+  --pf-muted: #6c757d;
+  --pf-soft: #adb5bd;
+  --pf-border: #e8ecef;
+  --pf-radius: 14px;
+  --pf-accent: var(--pf-navy);
+  --pf-accent-soft: #d4ecf8;
+}
+
+body.doctor-profile-page {
+  background: var(--pf-bg);
+}
+
+body.doctor-profile-page .doctor-dash-body {
+  background: var(--pf-bg);
+}
+
+.profile-main {
+  width: min(100%, 1100px);
+  margin: 0 auto;
+  padding: 1.5rem 1.75rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.profile-main[data-profile-type="walkin"] {
+  --pf-accent: var(--pf-green);
+  --pf-accent-soft: #d9f2e3;
+}
+
+/* ---------- Tabs ---------- */
+.profile-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background: #fff;
+  border-bottom: 1px solid var(--pf-border);
+  border-radius: 8px 8px 0 0;
+  overflow: hidden;
+}
+
+.profile-tab {
+  position: relative;
+  padding: 1rem 1.25rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--pf-soft);
+  background: #f1f3f5;
+  border: 0;
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.profile-tab:hover {
+  color: var(--pf-muted);
+}
+
+.profile-tab.is-active {
+  color: var(--pf-navy);
+  background: #fff;
+}
+
+.profile-tab--online.is-active {
+  color: var(--pf-navy);
+}
+
+.profile-tab--walkin.is-active {
+  color: var(--pf-green);
+}
+
+.profile-tab.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  background: var(--pf-navy);
+}
+
+.profile-tab--walkin.is-active::after {
+  background: var(--pf-green);
+}
+
+/* ---------- Hero (avatar + name) ---------- */
+.profile-hero {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 0.5rem 0 0.25rem;
+}
+
+.profile-hero__avatar {
+  width: 5rem;
+  height: 5rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: var(--pf-accent);
+  border-radius: 50%;
+  transition: background 0.2s ease;
+}
+
+.profile-hero__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.profile-hero__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.profile-hero__name {
+  margin: 0;
+  font-size: clamp(1.5rem, 4vw, 1.85rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--pf-navy);
+  text-transform: capitalize;
+}
+
+.profile-hero__id {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--pf-muted);
+}
+
+.profile-hero__id span {
+  color: var(--pf-muted);
+}
+
+.profile-pill {
+  padding: 0.25rem 0.7rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+
+.profile-pill--source {
+  color: var(--pf-navy);
+  background: #d4ecf8;
+}
+
+.profile-main[data-profile-type="walkin"] .profile-pill--source {
+  color: var(--pf-green);
+  background: #d9f2e3;
+}
+
+.profile-pill--status {
+  color: var(--pf-green);
+  background: #d9f2e3;
+}
+
+/* ---------- Sections ---------- */
+.profile-section {
+  position: relative;
+  padding: 1.1rem 1.25rem 1.35rem 1.5rem;
+  border-left: 4px solid var(--pf-accent);
+  background: transparent;
+  transition: border-color 0.2s ease;
+}
+
+.profile-section__head {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 1rem;
+}
+
+.profile-section__icon {
+  width: 1.65rem;
+  height: 1.65rem;
+  display: grid;
+  place-items: center;
+  color: var(--pf-navy);
+}
+
+.profile-section__icon svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.profile-section__title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--pf-navy);
+}
+
+.profile-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem 2.5rem;
+}
+
+.profile-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.profile-field--full {
+  grid-column: 1 / -1;
+}
+
+.profile-field__label {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--pf-muted);
+}
+
+.profile-field__value {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--pf-navy);
+}
+
+.profile-field__value--whatsapp {
+  color: var(--pf-green);
+}
+
+.profile-field__value--blood {
+  color: #dc2626;
+}
+
+/* ---------- Insurance Policy ---------- */
+.insurance-card {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: #e6f4f9;
+  border-radius: 12px;
+}
+
+.profile-main[data-profile-type="walkin"] .insurance-card {
+  background: #e8f7ee;
+}
+
+.insurance-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.insurance-card__name {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--pf-navy);
+}
+
+.insurance-card__policy {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #5a7a8a;
+}
+
+.insurance-card__plan {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--pf-muted);
+}
+
+.insurance-card__status {
+  padding: 0.3rem 0.75rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #fff;
+  background: var(--pf-green);
+  border-radius: 6px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ---------- Payment & Intake (walk-in) ---------- */
+.payment-card {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.95rem 2.5rem;
+  padding: 1.1rem 1.25rem;
+  background: #eef0f2;
+  border-radius: 12px;
+}
+
+.payment-card__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.payment-card__label {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--pf-muted);
+}
+
+.payment-card__value {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--pf-navy);
+}
+
+/* ---------- Mode-based section visibility ---------- */
+.profile-main[data-profile-type="online"] [data-mode="walkin"],
+.profile-main[data-profile-type="walkin"] [data-mode="online"] {
+  display: none !important;
+}
+
+/* ---------- Appointments cards ---------- */
+.appointments-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.appointment-card {
+  padding: 1rem 1.25rem;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.appointment-card--last {
+  background: #eef0f2;
+  color: var(--pf-navy);
+}
+
+.appointment-card--next {
+  background: var(--pf-navy);
+  color: #fff;
+}
+
+.appointment-card__label {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: inherit;
+  opacity: 0.7;
+}
+
+.appointment-card__date {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.appointment-card__meta {
+  margin: 0.15rem 0 0;
+  font-size: 0.78rem;
+  opacity: 0.75;
+}
+
+/* ---------- Plain blocks (no left border) ---------- */
+.profile-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.profile-block__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.profile-block__title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--pf-navy);
+}
+
+/* ---------- Treatment History table ---------- */
+.history-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--pf-border);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.history-table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+}
+
+.history-table thead {
+  background: #f3f4f6;
+}
+
+.history-table th {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--pf-muted);
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--pf-border);
+}
+
+.history-table td {
+  padding: 1rem;
+  font-size: 0.9rem;
+  color: var(--pf-navy);
+  border-bottom: 1px solid var(--pf-border);
+  vertical-align: middle;
+}
+
+.history-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.history-table__date {
+  color: var(--pf-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.history-status {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.history-status--done {
+  color: var(--pf-green);
+}
+
+.payment-pill {
+  display: inline-block;
+  padding: 0.25rem 0.7rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  border-radius: 6px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.payment-pill--paid {
+  color: var(--pf-green);
+  background: #d9f2e3;
+}
+
+.payment-pill--unpaid {
+  color: #dc2626;
+  background: #fde4e4;
+}
+
+/* ---------- Dental X-Rays ---------- */
+.xrays-upload-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--pf-navy);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.xrays-upload-btn:hover {
+  opacity: 0.7;
+}
+
+.xrays-upload-btn svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.xray-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.xray-card {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0d1b2a;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  font-family: inherit;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.xray-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(13, 27, 42, 0.16);
+}
+
+.xray-card__img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.xray-card__date {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0.55rem 0.85rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.78) 0%,
+    rgba(0, 0, 0, 0.45) 70%,
+    transparent 100%
+  );
+}
+
+.xray-card--add {
+  display: grid;
+  place-items: center;
+  background: #fff;
+  border: 2px dashed #cfd6dd;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.xray-card--add:hover {
+  border-color: var(--pf-accent);
+  color: var(--pf-accent);
+}
+
+.xray-card__plus {
+  font-size: 2rem;
+  font-weight: 300;
+  color: #b6bec6;
+  line-height: 1;
+  transition: color 0.2s ease;
+}
+
+.xray-card--add:hover .xray-card__plus {
+  color: var(--pf-accent);
+}
+
+/* ---------- X-Ray empty state (walk-in) ---------- */
+.xray-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2.4rem 1.25rem;
+  background: #fafbfc;
+  border: 2px dashed #cfd6dd;
+  border-radius: 14px;
+  text-align: center;
+}
+
+.xray-empty__icon {
+  width: 2.4rem;
+  height: 2.4rem;
+  display: grid;
+  place-items: center;
+  color: var(--pf-muted);
+}
+
+.xray-empty__icon svg {
+  width: 2.1rem;
+  height: 2.1rem;
+}
+
+.xray-empty__text {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #4b5560;
+}
+
+.xray-empty__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.65rem 1.2rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--pf-green);
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.xray-empty__btn:hover {
+  background: #138e41;
+}
+
+.xray-empty__btn:active {
+  transform: translateY(1px);
+}
+
+.xray-empty__btn svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* ---------- Doctor Notes ---------- */
+.notes-field__input {
+  width: 100%;
+  min-height: 7rem;
+  padding: 0.85rem 1rem;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--pf-navy);
+  background: #fff;
+  border: 1px solid var(--pf-border);
+  border-radius: 12px;
+  resize: vertical;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.notes-field__input::placeholder {
+  color: var(--pf-soft);
+}
+
+.notes-field__input:focus {
+  outline: none;
+  border-color: var(--pf-accent);
+  box-shadow: 0 0 0 3px rgba(13, 27, 42, 0.08);
+}
+
+.profile-main[data-profile-type="walkin"] .notes-field__input:focus {
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.12);
+}
+
+.notes-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.85rem;
+}
+
+.notes-save {
+  padding: 0.7rem 1.6rem;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--pf-navy);
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.notes-save:hover {
+  background: #112940;
+}
+
+.notes-save:active {
+  transform: translateY(1px);
+}
+
+.profile-main[data-profile-type="walkin"] .notes-save {
+  background: var(--pf-green);
+}
+
+.profile-main[data-profile-type="walkin"] .notes-save:hover {
+  background: #138e41;
+}
+
+/* ---------- Footer (Print + Delete) ---------- */
+.profile-footer {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding-top: 1.2rem;
+  margin-top: 0.5rem;
+  border-top: 1px solid var(--pf-border);
+}
+
+.profile-print {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.95rem 1.25rem;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--pf-navy);
+  background: transparent;
+  border: 1.5px solid var(--pf-navy);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.profile-print:hover {
+  background: var(--pf-navy);
+  color: #fff;
+}
+
+.profile-main[data-profile-type="walkin"] .profile-print {
+  color: var(--pf-green);
+  border-color: var(--pf-green);
+}
+
+.profile-main[data-profile-type="walkin"] .profile-print:hover {
+  background: var(--pf-green);
+  color: #fff;
+}
+
+.profile-delete {
+  width: 3rem;
+  height: 3rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: #dc2626;
+  background: transparent;
+  border: 1.5px solid #fecaca;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.profile-delete svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.profile-delete:hover {
+  background: #fee2e2;
+  border-color: #f87171;
+}
+
+@media (max-width: 768px) {
+  .profile-main {
+    padding: 1rem 1rem 1.5rem;
+  }
+
+  .profile-hero {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .profile-fields {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .profile-tab {
+    padding: 0.85rem 0.75rem;
+    font-size: 0.85rem;
+  }
+
+  .insurance-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .appointments-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .xray-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .xray-card--add {
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 6;
+  }
+
+  .history-table th,
+  .history-table td {
+    padding: 0.7rem 0.75rem;
+    font-size: 0.82rem;
+  }
+}
+
+.history-table__empty {
+  padding: 1.25rem 0.75rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #6c757d;
+}
+
+.history-status--pending {
+  color: #b45309;
+}
+
+.history-status--cancelled {
+  color: #dc2626;
+}
+
+.xray-card--inline {
+  max-width: 14rem;
+  margin: 0 auto;
+}
+
+.xray-card--inline .xray-card__img {
+  width: 100%;
+  border-radius: 8px;
+}

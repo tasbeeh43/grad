@@ -1,0 +1,130 @@
+/**
+ * DentScan / GradV2 design tokens — single source of truth for color, type, radius, motion.
+ * Tune these values to match exported Figma styles.
+ */
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap");
+
+:root {
+  /* Typography */
+  --ds-font: "Plus Jakarta Sans", "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ds-text-xs: 0.75rem;
+  --ds-text-sm: 0.875rem;
+  --ds-text-md: 1rem;
+  --ds-line-tight: 1.25;
+  --ds-line-body: 1.55;
+
+  /* Core palette (slate + clinical teal) */
+  --ds-ink: #0f172a;
+  --ds-heading: #0f172a;
+  --ds-body: #475569;
+  --ds-muted: #64748b;
+  --ds-surface: #ffffff;
+  --ds-surface-subtle: #f8fafc;
+  --ds-border: #e2e8f0;
+
+  /* Accent */
+  --ds-accent: #2dd4bf;
+  --ds-accent-strong: #0f766e;
+  --ds-accent-muted: rgba(45, 212, 191, 0.18);
+  --ds-accent-ring: rgba(45, 212, 191, 0.45);
+  --ds-accent-dashed: #94a3b8;
+
+  --ds-accent-04: rgba(15, 118, 110, 0.04);
+  --ds-accent-08: rgba(15, 118, 110, 0.08);
+  --ds-accent-18: rgba(15, 118, 110, 0.18);
+  --ds-accent-45: rgba(20, 184, 166, 0.45);
+  --ds-accent-55: rgba(13, 148, 136, 0.55);
+
+  /* App backgrounds */
+  --ds-app-bg: #f1f5f9;
+  --ds-app-bg-2: #ecfdf5;
+
+  /* Patient-facing canvas (slightly warmer mint wash) */
+  --ds-patient-canvas: #f0fdfa;
+  --ds-patient-mint-soft: rgba(45, 212, 191, 0.22);
+  --ds-patient-glow: rgba(13, 148, 136, 0.35);
+
+  /* Landing / marketing (navy + clinical blue — DentScan identity) */
+  --ds-landing-navy: #1a365d;
+  /* Header bar — deep navy from reference */
+  --ds-landing-header-bg: #16334d;
+  --ds-landing-nav-text: #d7eef9;
+  --ds-landing-nav-text-hover: #b8d9ea;
+  --ds-landing-nav-text-subtle: rgba(215, 238, 249, 0.88);
+  /* CTA pill — light clinical blue with subtle gradient */
+  --ds-landing-cta-start: #9ec5e4;
+  --ds-landing-cta-end: #d2ecfb;
+  --ds-landing-cta-text: #16334d;
+  --ds-landing-sky: #a0d8ef;
+  --ds-landing-hero-bg: #f8f9fa;
+
+  /* Landing navbar */
+  --ds-nav-bar-height: 4.5rem;
+  --ds-nav-logo-max-h: 4rem;
+  --ds-nav-link-size: 0.9375rem;
+  --ds-nav-actions-gap: 0.75rem;
+
+  /* Built / features section */
+  --ds-built-icon-bg: #e3f2fa;
+  --ds-built-eyebrow: #94a3b8;
+
+  /* AI intelligence section */
+  --ds-ai-check-bg: #16334d;
+  --ds-ai-check-fg: #ffffff;
+
+  /* How it works */
+  --ds-steps-eyebrow: #5b9cb8;
+  --ds-steps-line: #d1d9e0;
+
+  /* Pricing */
+  --ds-pricing-bg: #f0f7ff;
+  --ds-pricing-heading: #0a2540;
+  --ds-pricing-subtitle: #4f566b;
+  --ds-pricing-card-border: #c5dff0;
+  --ds-pricing-btn-light: #a5d1f2;
+  --ds-pricing-btn-light-hover: #8fc3eb;
+  --ds-pricing-btn-light-text: #16334d;
+  --ds-pricing-shadow: 0 8px 28px rgba(10, 37, 64, 0.08);
+  --ds-pricing-shadow-hover: 0 16px 40px rgba(10, 37, 64, 0.14);
+
+  /* Elevation */
+  --ds-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --ds-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.05);
+  --ds-shadow-md: 0 12px 32px -12px rgba(15, 23, 42, 0.14), 0 4px 12px rgba(15, 23, 42, 0.06);
+  --ds-shadow-lg: 0 24px 48px -16px rgba(15, 23, 42, 0.18);
+  --ds-shadow-accent-sm: 0 8px 22px -6px rgba(13, 148, 136, 0.35);
+  --ds-shadow-accent-md: 0 14px 34px -8px rgba(13, 148, 136, 0.45);
+
+  /* Radius */
+  --ds-radius-sm: 10px;
+  --ds-radius-md: 14px;
+  --ds-radius-lg: 18px;
+  --ds-radius-xl: 24px;
+  --ds-radius-pill: 9999px;
+
+  /* Motion */
+  --ds-duration: 180ms;
+  --ds-ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ----- Shared surface + focus (opt-in utilities) ----- */
+.ds-focus:focus-visible {
+  outline: 2px solid var(--ds-accent-45);
+  outline-offset: 2px;
+}
+
+.ds-card-surface {
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-md);
+  box-shadow: var(--ds-shadow-sm);
+}
+
+.ds-eyebrow {
+  margin: 0;
+  font-size: var(--ds-text-sm);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ds-accent-strong);
+}

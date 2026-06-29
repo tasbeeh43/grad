@@ -1,0 +1,349 @@
+@import url("./dentscan-theme.css");
+
+.doctor-patients-page {
+  --pp-bg: #f8f9fa;
+  --pp-navy: #0d1b2a;
+  --pp-muted: #6c757d;
+  --pp-soft: #adb5bd;
+  --pp-border: #e8ecef;
+  --pp-radius: 14px;
+}
+
+body.doctor-patients-page {
+  background: var(--pp-bg);
+}
+
+body.doctor-patients-page .doctor-dash-body {
+  background: var(--pp-bg);
+}
+
+.patients-main {
+  width: min(100%, 1400px);
+  margin: 0 auto;
+  padding: 1.5rem 1.75rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+/* ---------- Header ---------- */
+.patients-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.patients-header__intro {
+  flex: 1;
+  min-width: 16rem;
+}
+
+.patients-header__title {
+  margin: 0 0 0.25rem;
+  font-size: clamp(1.45rem, 3.5vw, 1.85rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--pp-navy);
+}
+
+.patients-header__subtitle {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--pp-muted);
+  line-height: 1.5;
+  max-width: 16rem;
+}
+
+.patients-header__subtitle strong {
+  font-weight: 700;
+  color: var(--pp-navy);
+}
+
+.patients-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-shrink: 0;
+}
+
+.patients-search {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.1rem;
+  background: #eef1f4;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.patients-search:focus-within {
+  background: #fff;
+  border-color: #cbd5e1;
+}
+
+.patients-search svg {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  color: var(--pp-muted);
+}
+
+.patients-search input {
+  width: 14rem;
+  font-family: inherit;
+  font-size: 0.85rem;
+  color: var(--pp-navy);
+  background: transparent;
+  border: 0;
+  outline: none;
+}
+
+.patients-search input::placeholder {
+  color: var(--pp-soft);
+}
+
+.patients-bell {
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  color: var(--pp-navy);
+  background: #eef1f4;
+  border-radius: 50%;
+  transition: background 0.2s ease;
+}
+
+.patients-bell:hover {
+  background: #e2e6ea;
+}
+
+.patients-bell svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+/* ---------- Stats ---------- */
+.patients-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.patients-stat {
+  padding: 1.15rem 1.25rem 1.4rem;
+  background: #fff;
+  border-radius: var(--pp-radius);
+  border: 1px solid var(--pp-border);
+  box-shadow: 0 1px 3px rgba(13, 27, 42, 0.05);
+}
+
+.patients-stat__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.patients-stat__label {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--pp-navy);
+}
+
+.patients-stat__value {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--pp-navy);
+}
+
+.patients-badge {
+  padding: 0.2rem 0.55rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.patients-badge--blue {
+  color: #2d9cdb;
+  background: #d4ecf8;
+}
+
+.patients-badge--red {
+  color: #eb5757;
+  background: #fdeaea;
+}
+
+/* ---------- Recent activity ---------- */
+.patients-recent {
+  padding: 1.15rem 1.25rem 1.25rem;
+  background: #fff;
+  border-radius: var(--pp-radius);
+  border: 1px solid var(--pp-border);
+  box-shadow: 0 1px 3px rgba(13, 27, 42, 0.05);
+}
+
+.patients-recent__title {
+  margin: 0 0 0.85rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--pp-navy);
+}
+
+.patients-recent__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.patients-recent__head .patients-recent__title {
+  margin: 0;
+}
+
+.patients-recent__add {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #16a34a;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.patients-recent__add:hover {
+  text-decoration: underline;
+}
+
+.patients-recent__empty {
+  margin: 0.5rem 0;
+  font-size: 0.85rem;
+  color: var(--pp-muted);
+  text-align: center;
+  padding: 1.5rem 1rem;
+}
+
+.patients-recent__item--empty {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.patients-recent__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.patients-recent__item {
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid #f1f3f5;
+}
+
+.patients-recent__item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.patients-recent__link {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.4rem 0.5rem;
+  margin: -0.4rem -0.5rem;
+  border-radius: 10px;
+  color: inherit;
+  text-decoration: none;
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.patients-recent__link:hover,
+.patients-recent__link:focus-visible {
+  background: #f5f7fa;
+  outline: none;
+}
+
+.patients-recent__link:focus-visible {
+  box-shadow: 0 0 0 2px rgba(13, 27, 42, 0.18);
+}
+
+.patients-recent__avatar {
+  width: 2.5rem;
+  height: 2.5rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #fff;
+  background: var(--pp-navy);
+  border-radius: 50%;
+}
+
+.patients-recent__avatar--green {
+  background: #16a34a;
+}
+
+.patients-recent__avatar--orange {
+  background: #f2994a;
+}
+
+.patients-recent__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.patients-recent__name {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--pp-navy);
+}
+
+.patients-recent__detail {
+  margin: 0.15rem 0 0;
+  font-size: 0.78rem;
+  color: var(--pp-muted);
+  line-height: 1.45;
+}
+
+.patients-recent__time {
+  flex-shrink: 0;
+  font-size: 0.75rem;
+  color: var(--pp-soft);
+}
+
+@media (max-width: 768px) {
+  .patients-main {
+    padding: 1.1rem 1rem 1.5rem;
+  }
+
+  .patients-header__actions {
+    width: 100%;
+  }
+
+  .patients-search {
+    flex: 1;
+  }
+
+  .patients-search input {
+    width: 100%;
+  }
+
+  .patients-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .patients-recent__time {
+    align-self: flex-start;
+  }
+}

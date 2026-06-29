@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visit History — DentScan</title>
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/patient-app.css">
+  <link rel="stylesheet" href="css/patient-nav.css">
+  <link rel="stylesheet" href="css/patient-history.css">
+</head>
+<body class="patient-history-page" data-patient-nav="history">
+  <header class="patient-subpage-header">
+    <a href="patient-dashboard.html" class="patient-subpage-header__back" aria-label="Back to home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M15 6l-6 6 6 6"/>
+      </svg>
+    </a>
+
+    <a href="patient-dashboard.html" class="patient-subpage-header__logo" aria-label="DentScan home">
+      <img src="images/logo-forgot-password.png" alt="" width="40" height="40" decoding="async">
+    </a>
+
+    <a href="patient-profile.html" class="patient-subpage-header__avatar" aria-label="Your profile">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+        <circle cx="12" cy="8" r="4"/>
+        <path d="M5 20c0-3.3 3.1-6 7-6s7 2.7 7 6"/>
+      </svg>
+    </a>
+  </header>
+
+  <main class="visit-history">
+    <header class="visit-history__intro">
+      <h1 class="visit-history__title">Visit History</h1>
+      <p class="visit-history__subtitle">Review your past and upcoming dental appointments.</p>
+    </header>
+
+    <div class="visit-history__filters" role="tablist" aria-label="Filter visits">
+      <button type="button" class="visit-filter is-active" role="tab" aria-selected="true" data-filter="all">All Visits</button>
+      <button type="button" class="visit-filter" role="tab" aria-selected="false" data-filter="upcoming">Upcoming</button>
+      <button type="button" class="visit-filter" role="tab" aria-selected="false" data-filter="completed">Completed</button>
+    </div>
+
+    <ul class="visit-history__list" id="visitHistoryList"></ul>
+
+    <p class="visit-history__empty" id="visitHistoryEmpty">No visits yet. Book your first appointment!</p>
+  </main>
+
+  <nav class="patient-bottom-nav" aria-label="Patient navigation">
+    <a href="patient-dashboard.html" class="patient-bottom-nav__item" data-nav="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+        <path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z"/>
+      </svg>
+      <span>Home</span>
+    </a>
+    <a href="patient-book-step1.html" class="patient-bottom-nav__item" data-nav="book">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+        <rect x="4" y="5" width="16" height="15" rx="2"/>
+        <path d="M8 3v4M16 3v4"/>
+      </svg>
+      <span>Book</span>
+    </a>
+    <a href="patient-history.html" class="patient-bottom-nav__item is-active" data-nav="history">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+        <path d="M12 8v5l3 2"/>
+        <circle cx="12" cy="12" r="9"/>
+      </svg>
+      <span>History</span>
+    </a>
+    <a href="patient-profile.html" class="patient-bottom-nav__item" data-nav="profile">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+        <circle cx="12" cy="8" r="4"/>
+        <path d="M5 20c0-3.3 3.1-6 7-6s7 2.7 7 6"/>
+      </svg>
+      <span>Profile</span>
+    </a>
+  </nav>
+
+  <script src="js/patient-api-client.js"></script>
+  <script src="js/patient-history.js"></script>
+  <script src="js/patient-nav.js"></script>
+</body>
+</html>

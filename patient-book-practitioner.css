@@ -1,0 +1,214 @@
+.booking-practitioner {
+  width: min(100%, var(--patient-dashboard-max, 42rem));
+  margin: 0 auto;
+  padding: 0.35rem var(--patient-shell-pad-x, 1rem)
+    calc(var(--patient-nav-height, 4.25rem) + 1.15rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.booking-practitioner__title {
+  margin: 0.15rem 0 0;
+  font-size: clamp(1.25rem, 4vw, 1.5rem);
+  font-weight: 700;
+  line-height: var(--patient-line-tight, 1.35);
+  letter-spacing: -0.02em;
+  color: var(--bt-navy, #16334d);
+}
+
+.practitioner-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.practitioner-loading {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--bt-gray, #8ba3b8);
+  font-size: 0.95rem;
+}
+
+.practitioner-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.95rem 1rem;
+  font-family: inherit;
+  text-align: left;
+  color: var(--bt-navy, #16334d);
+  background: #fff;
+  border: 2px solid transparent;
+  border-radius: 0.85rem;
+  box-shadow: 0 6px 18px rgba(22, 51, 77, 0.08);
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.practitioner-card:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(22, 51, 77, 0.1);
+}
+
+.practitioner-card:focus-visible {
+  outline: 2px solid var(--bt-navy, #16334d);
+  outline-offset: 2px;
+}
+
+.practitioner-card.is-selected {
+  border-color: var(--bt-navy, #16334d);
+  box-shadow: 0 8px 22px rgba(22, 51, 77, 0.12);
+}
+
+.practitioner-card.is-unavailable,
+.practitioner-card:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.practitioner-card__avatar {
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--bt-navy, #16334d);
+  background: #e8edf2;
+  border-radius: 50%;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.practitioner-card.is-selected .practitioner-card__avatar {
+  color: var(--bt-navy, #16334d);
+  background: #e3f2fa;
+}
+
+.practitioner-card.is-unavailable .practitioner-card__avatar {
+  background: #f1f5f9;
+  color: #94a3b8;
+}
+
+.practitioner-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+  padding-top: 0.1rem;
+}
+
+.practitioner-card__name {
+  font-size: var(--patient-text-base, 0.9375rem);
+  font-weight: 700;
+  line-height: var(--patient-line-tight, 1.35);
+}
+
+.practitioner-card__specialty {
+  font-size: var(--patient-text-sm, 0.8125rem);
+  font-weight: 500;
+  color: #64748b;
+}
+
+.practitioner-card__rating {
+  font-size: var(--patient-text-sm, 0.8125rem);
+  font-weight: 600;
+  color: var(--bt-navy, #16334d);
+}
+
+.practitioner-card__rating span {
+  font-weight: 500;
+  color: #64748b;
+}
+
+.practitioner-card__badge {
+  flex-shrink: 0;
+  align-self: start;
+  padding: 0.22rem 0.5rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.practitioner-card__badge--available {
+  color: #15803d;
+  background: #dcfce7;
+}
+
+.practitioner-card__badge--unavailable {
+  color: #64748b;
+  background: #f1f5f9;
+}
+
+.booking-practitioner__actions {
+  margin-top: 0.35rem;
+}
+
+.booking-practitioner__continue {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.75rem 1.25rem;
+  font-family: inherit;
+  font-size: var(--patient-text-base, 0.9375rem);
+  font-weight: 600;
+  color: #fff;
+  background: var(--bt-navy, #16334d);
+  border: none;
+  border-radius: 0.85rem;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(22, 51, 77, 0.2);
+  transition:
+    background 0.2s ease,
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.booking-practitioner__continue:hover:not(:disabled) {
+  background: #1a365d;
+  transform: translateY(-1px);
+}
+
+.booking-practitioner__continue:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.booking-practitioner__continue:focus-visible {
+  outline: 2px solid var(--bt-navy, #16334d);
+  outline-offset: 3px;
+}
+
+body.booking-practitioner-page {
+  background: #f3f5f7;
+}
+
+html:has(.booking-practitioner-page) {
+  font-size: 100%;
+}
+
+body.booking-practitioner-page {
+  font-size: var(--patient-text-base);
+  line-height: var(--patient-line);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .practitioner-card,
+  .booking-practitioner__continue {
+    transition: none;
+  }
+
+  .practitioner-card:hover:not(:disabled) {
+    transform: none;
+  }
+}
